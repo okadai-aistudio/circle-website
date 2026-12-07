@@ -5,7 +5,8 @@ const navigation = [
   { href: "/", label: "ホーム" },
   { href: "/about/", label: "私たちについて" },
   { href: "/activities/", label: "活動内容・予定" },
-  { href: "/projects/", label: "制作物" },
+  { href: "/projects/", label: "プロジェクト" },
+  { href: "/showcase/", label: "制作物" },
   { href: "/join/", label: "参加案内" },
 ];
 

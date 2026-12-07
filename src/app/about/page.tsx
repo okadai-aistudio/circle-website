@@ -32,6 +32,8 @@ export default function About() {
           </div>
           <div className="prose">
             <p>岡大AIStudioは、2026年11月に岡山大学の学生有志が設立した非公認のAI開発サークルです。普段から仲間と出会い、意見を交換し、一緒に作れる場所を目指して立ち上げました。</p>
+            <p>1人からプロジェクトを立ち上げ、開発・企画・広報・運営などの仲間を募集できます。個人開発も自由です。</p>
+            <Link href="/projects/" className="text-arrow">プロジェクトを見る →</Link>
           </div>
         </div>
       </section>

@@ -23,7 +23,9 @@ export default function Join() {
         </div>
       </section>
 
-      <section className="content-section tinted">
+      <section className="content-section tinted"><div className="container split-layout"><div><h2>プロジェクトから参加する</h2></div><div className="prose"><p>興味のあるプロジェクトを見つけたら、SNSのDMや活動時間中に相談できます。見学・相談時にGitHubは不要です。</p><p><Link href="/projects/" className="text-arrow">プロジェクト一覧 →</Link></p><Link href="/projects/new/" className="text-arrow">プロジェクトを立ち上げる →</Link></div></div></section>
+
+      <section className="content-section">
         <div className="container split-layout">
           <div><h2>参加までの流れ</h2></div>
           <ol className="join-steps">

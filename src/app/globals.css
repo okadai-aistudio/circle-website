@@ -101,3 +101,12 @@
   .feature-card { min-height: 155px; }
   .schedule-notice { padding-inline: 14px; }
 }
+
+/* Project recruitment: existing brand palette. */
+.recruit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.recruit-card{border:1px solid var(--line);border-radius:20px;padding:26px;background:white;line-height:1.8;min-width:0}
+.recruit-card h3{font-size:24px;margin:8px 0}.recruit-card p{color:var(--muted)}
+.recruit-status{font-size:13px;font-weight:800;color:var(--text-blue)!important}
+.role-tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}.role-tags li{background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:13px}
+.project-full{max-width:850px;line-height:2}.project-full h2{font-size:clamp(24px,4vw,34px)}
+@media(min-width:901px){.main-nav{gap:16px}}

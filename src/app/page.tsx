@@ -1,4 +1,6 @@
 import Link from "next/link";
+import ProjectCard from "@/components/project-card";
+import { recruitingProjects } from "@/data/projects";
 import { scheduleHref, site } from "@/data/site";
 import { pageMetadata } from "@/lib/page-metadata";
 
@@ -24,10 +26,10 @@ export default function Home() {
             <p className="small-chip">2026年11月設立 / 非公認サークル</p>
             <h1>誰もが、<br /><em>自由に創造できる。</em></h1>
             <p className="hero-subtitle">{site.tagline}</p>
-            <p className="hero-body">岡大AIStudioは、文理や経験を問わず、AIやものづくりに興味を持つ学生が気軽に集まり、自由に開発できる場所を目指しています。</p>
+            <p className="hero-body">岡大AIStudioは、文理や経験を問わず、AIやものづくりに興味を持つ学生が気軽に集まり、個人でも仲間とでも、自由に作り、広められる場所を目指しています。</p>
             <div className="hero-cta">
-              <Link href={scheduleHref} className="primary-link">活動予定を見る <span aria-hidden="true">→</span></Link>
-              <Link href="/about/" className="plain-link">岡大AIStudioについて <span aria-hidden="true">→</span></Link>
+              <Link href="/projects/" className="primary-link">プロジェクトを探す <span aria-hidden="true">→</span></Link>
+              <Link href={scheduleHref} className="plain-link">活動予定を見る <span aria-hidden="true">→</span></Link>
             </div>
           </div>
           <div className="hero-visual">
@@ -37,6 +39,18 @@ export default function Home() {
             <span className="decoration decoration-one" aria-hidden="true" />
             <span className="decoration decoration-two" aria-hidden="true" />
           </div>
+        </div>
+      </section>
+
+      <section className="home-section">
+        <div className="container">
+          <div className="section-top"><h2>あなたは何をしたい？</h2></div>
+          <div className="feature-grid">
+            {[{title:"自分で作りたい",detail:"自由に個人開発する。",href:"/activities/#development"},{title:"仲間を集めたい",detail:"1人からプロジェクトを立ち上げる。",href:"/projects/new/"},{title:"何かに参加したい",detail:"興味のある活動を探す。",href:"/projects/"},{title:"まずは学びたい",detail:"勉強会や交流に参加する。",href:"/activities/#study"}].map((item) => <Link key={item.href} href={item.href} className="feature-card"><h3>{item.title}</h3><p>{item.detail}</p><span className="feature-arrow" aria-hidden="true">→</span></Link>)}
+          </div>
+          <h2>募集中のプロジェクト</h2>
+          {recruitingProjects.length ? <div className="recruit-grid">{recruitingProjects.slice(0,3).map((project) => <ProjectCard project={project} key={project.slug} />)}</div> : <p className="project-intro">募集情報は準備中です。プロジェクトの提案や参加についてご相談いただけます。</p>}
+          <p><Link href="/projects/" className="text-arrow">すべてのプロジェクトを見る →</Link></p>
         </div>
       </section>
 
@@ -71,7 +85,7 @@ export default function Home() {
             <h2>メンバーの制作物</h2>
             <p>メンバーの個人・共同開発の作品を紹介します。最初の掲載作品は、発起人が個人で開発したWebサービス「回答します」です。</p>
           </div>
-          <Link href="/projects/" className="secondary-link">制作物を見る <span aria-hidden="true">→</span></Link>
+          <Link href="/showcase/" className="secondary-link">制作物を見る <span aria-hidden="true">→</span></Link>
         </div>
       </section>
     </>
