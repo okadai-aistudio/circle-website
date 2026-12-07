@@ -33,7 +33,7 @@ export default function Showcase() {
                   <p className="project-credit">{project.creator}</p>
                   {project.status && <p>{project.status}</p>}
                   <div className="project-links">
-                    <a href={project.url} target="_blank" rel="noopener noreferrer" className="text-arrow" aria-label={`作品のURL（${project.name}、新しいタブ）`}>作品を見る <span aria-hidden="true">↗</span></a>
+                    <a href={project.url} target="_blank" rel="noopener noreferrer" className="text-arrow" aria-label={`作品を見る（${project.name}、新しいタブ）`}>作品を見る <span aria-hidden="true">↗</span></a>
                     {project.githubUrl && (
                       <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="text-arrow" aria-label={`GitHub（${project.name}、新しいタブ）`}>GitHub <span aria-hidden="true">↗</span></a>
                     )}

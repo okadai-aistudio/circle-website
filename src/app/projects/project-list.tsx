@@ -2,11 +2,8 @@ import Link from "next/link";
 import PageHeading from "@/components/page-heading";
 import ProjectCard from "@/components/project-card";
 import { projects, recruitingProjects } from "@/data/projects";
-import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata = pageMetadata("/projects/", "岡大AIStudioで仲間を募集するプロジェクトや活動を探す。1人から立ち上げ、企画・開発・広報・運営などに参加できます。", "プロジェクト");
-
-export default function Projects() {
+export default function ProjectList() {
   const others = projects.filter((project) => !recruitingProjects.includes(project));
   return (
     <>

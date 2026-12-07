@@ -2,26 +2,42 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHeading from "@/components/page-heading";
 import ProjectContact from "@/components/project-contact";
-import { projects, projectHref, recruitingProjects } from "@/data/projects";
+import { projects, projectHref, recruitingProjects, type Project } from "@/data/projects";
 import { pageMetadata } from "@/lib/page-metadata";
+import ProjectList from "../project-list";
 
-type Props = { params: Promise<{ slug: string }> };
+type Props = { params: Promise<{ slug?: string[] }> };
 export const dynamicParams = false;
+
 export function generateStaticParams() {
-  return projects.map(({ slug }) => ({ slug }));
+  // Always export /projects/, including when no projects are registered.
+  return [{ slug: [] }, ...projects.map(({ slug }) => ({ slug: [slug] }))];
+}
+
+async function projectForRoute(params: Props["params"]) {
+  const { slug = [] } = await params;
+  if (slug.length === 0) return;
+  if (slug.length !== 1) notFound();
+
+  const project = projects.find((item) => item.slug === slug[0]);
+  if (!project) notFound();
+  return project;
 }
 
 export async function generateMetadata({ params }: Props) {
-  const { slug } = await params;
-  const project = projects.find((item) => item.slug === slug);
-  if (!project) notFound();
-  return pageMetadata(projectHref(slug), project.description, project.name);
+  const project = await projectForRoute(params);
+  if (!project) {
+    return pageMetadata("/projects/", "岡大AIStudioで仲間を募集するプロジェクトや活動を探す。1人から立ち上げ、企画・開発・広報・運営などに参加できます。", "プロジェクト");
+  }
+  return pageMetadata(projectHref(project.slug), project.description, project.name);
 }
 
-export default async function ProjectDetail({ params }: Props) {
-  const { slug } = await params;
-  const project = projects.find((item) => item.slug === slug);
-  if (!project) notFound();
+export default async function ProjectsPage({ params }: Props) {
+  const project = await projectForRoute(params);
+  return project ? <ProjectDetail project={project} /> : <ProjectList />;
+}
+
+function ProjectDetail({ project }: { project: Project }) {
   return (
     <>
       <PageHeading english="PROJECT" title={project.name} description={project.description} />

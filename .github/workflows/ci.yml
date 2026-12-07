@@ -30,6 +30,8 @@ jobs:
           test -s out/about/index.html
           test -s out/activities/index.html
           test -s out/projects/index.html
+          test -s out/projects/new/index.html
+          test -s out/showcase/index.html
           test -s out/join/index.html
           test -s out/sitemap.xml
           test -s out/robots.txt
@@ -39,6 +41,8 @@ jobs:
           test -s out/apple-icon.png
           test -s out/og-image.jpg
           test -d out/_next/static
-          for page in about activities projects join; do
+          for page in about activities showcase join; do
             test -s "out/$page/__next.$page.__PAGE__.txt"
           done
+          test -s 'out/projects/__next.projects.$oc$slug.__PAGE__.txt'
+          test -s out/projects/new/__next.projects.new.__PAGE__.txt
