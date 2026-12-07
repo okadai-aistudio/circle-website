@@ -49,6 +49,8 @@ export default async function Activities() {
           <div className="prose">
             <p>自由な個人開発と共同開発が活動の中心です。テーマや分野は自由で、同じ時間に集まっても、それぞれが自分の作りたいものに取り組めます。</p>
             <p>初めての方も実際の開発から始められます。テーマが決まっていればその場で開発を始められます。アイデアを仲間と考えたり、希望する企画に加わったりすることもできます。</p>
+            <p>プロジェクトでは開発に限らず、企画・デザイン・広報・運営にも参加できます。</p>
+            <Link href="/projects/" className="text-arrow">プロジェクトを探す →</Link>
           </div>
         </div>
       </section>

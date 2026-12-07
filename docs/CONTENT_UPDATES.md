@@ -17,9 +17,13 @@
 ## 制作物
 
 1. 制作者の公開同意を得て、氏名・画像・公開リンクの掲載範囲と画像の利用権を確認します。
-2. [src/data/projects.ts](../src/data/projects.ts) の `projects` に作品を追加します。`name`（作品名）、`description`（説明）、`category`（種別）、`creator`（公開用の制作者表記）、`url`（作品の公開URL）を設定します。個人制作・共同制作は `creator` で区別できます。
+2. [src/data/showcase.ts](../src/data/showcase.ts) の `showcase` に作品を追加します。`name`（作品名）、`description`（説明）、`category`（種別）、`creator`（公開用の制作者表記）、`url`（作品の公開URL）を設定します。個人制作・共同制作は `creator` で区別できます。
 3. 画像を掲載する場合は `public/projects/` に置き、`image` に `src`（`/projects/...`）、`alt`、`width`、`height` を設定します。画像を省略すると作品名のカードが表示されます。公開リポジトリへのリンクを掲載する場合は `githubUrl` を指定します。
 
 ## PR前の確認
 
 `npm ci`、`npm run typecheck`、`npm run build` を実行します。[READMEの静的出力確認手順](../README.md#検証と静的出力) に従い、PCとスマートフォンで更新したページを確認します。活動予定は年月選択・画像と拡大・公式Xへのリンクを、制作物は画像・制作者表記・リンクを確認します。月間予定の切り替えを試す際は、ブラウザのテスト用時計を日本時間の月末・月初に合わせて確認できます。
+
+## プロジェクト募集
+
+公開情報の原本は [projectsリポジトリ](https://github.com/okadai-aistudio/projects) とする。承認済みの概要・募集内容を src/data/projects.ts に手動反映する。slug は一意な英小文字・数字・ハイフンとし、new は予約済み。活動状態・募集状態を別々に更新し、役割、経験条件、活動内容、更新日を原本と一致させる。未登録・未承認の募集を掲載しない。PRで型チェック・ビルド・一覧・詳細・サイトマップ・スマホ表示を確認し、公開承認後にマージする。個人情報・招待リンクは掲載しない。

@@ -1,49 +1,26 @@
+import Link from "next/link";
 import PageHeading from "@/components/page-heading";
-import { projects } from "@/data/projects";
-import { site } from "@/data/site";
+import ProjectCard from "@/components/project-card";
+import { projects, recruitingProjects } from "@/data/projects";
 import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata = pageMetadata(
-  "/projects/",
-  "岡大AIStudioのメンバーが自由な発想で作った作品を紹介します。公開に同意した個人・共同開発の作品を掲載しています。",
-  "制作物",
-);
+export const metadata = pageMetadata("/projects/", "岡大AIStudioで仲間を募集するプロジェクトや活動を探す。1人から立ち上げ、企画・開発・広報・運営などに参加できます。", "プロジェクト");
 
 export default function Projects() {
+  const others = projects.filter((project) => !recruitingProjects.includes(project));
   return (
     <>
-      <PageHeading english="OUR PROJECTS" title="制作物" description="自由な発想から生まれた作品たち。" />
-      <section className="content-section" aria-label="メンバーの制作物">
+      <PageHeading english="OUR PROJECTS" title="プロジェクト" description="興味のある活動を見つけて、仲間と一緒に挑戦しよう。" />
+      <section className="content-section">
         <div className="container">
-          <p className="project-intro">実用、趣味、遊びなど、目的やジャンルはさまざまです。制作者が公開に同意した個人・共同開発の作品を紹介します。</p>
-          <div className="projects-grid">
-            {projects.map((project) => (
-              <article className="project-card" key={project.url}>
-                {project.image ? (
-                  <div className="project-art project-art-image">
-                    <img {...project.image} loading="lazy" />
-                  </div>
-                ) : (
-                  <div className="project-art" aria-hidden="true"><strong>{project.name}</strong></div>
-                )}
-                <div className="project-detail">
-                  <p className="eyebrow">{project.category}</p>
-                  <h2>{project.name}</h2>
-                  <p>{project.description}</p>
-                  <p className="project-credit">{project.creator}</p>
-                  <div className="project-links">
-                    <a href={project.url} target="_blank" rel="noopener noreferrer" className="text-arrow" aria-label={`作品を見る（${project.name}、新しいタブ）`}>作品を見る <span aria-hidden="true">↗</span></a>
-                    {project.githubUrl && (
-                      <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="text-arrow" aria-label={`GitHub（${project.name}、新しいタブ）`}>GitHub <span aria-hidden="true">↗</span></a>
-                    )}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-          <p className="page-footnote"><a href={`${site.github}/projects`} target="_blank" rel="noopener noreferrer">成果物紹介リポジトリ</a>でも作品を紹介しています。</p>
+          <h2>募集中のプロジェクト</h2>
+          <p className="project-intro">開発だけでなく、企画・デザイン・広報・運営など、さまざまな形で参加できます。</p>
+          {recruitingProjects.length ? <div className="recruit-grid">{recruitingProjects.map((project) => <ProjectCard key={project.slug} project={project} />)}</div> : <p className="recruit-card">現在、掲載する募集情報を準備しています。アイデアや参加についてはお気軽にご相談ください。</p>}
+          {others.length > 0 && <><h2>その他のプロジェクト</h2><div className="recruit-grid">{others.map((project) => <ProjectCard key={project.slug} project={project} />)}</div></>}
+          <p className="page-footnote">完成した作品や個人制作は <Link href="/showcase/">制作物紹介</Link> へ。</p>
         </div>
       </section>
+      <section className="highlight-section"><div className="container highlight-inner"><div><h2>作りたいものがある？</h2><p>1人からプロジェクトを立ち上げ、必要な仲間を募集できます。</p></div><Link href="/projects/new/" className="secondary-link">立ち上げ方法を見る →</Link></div></section>
     </>
   );
 }

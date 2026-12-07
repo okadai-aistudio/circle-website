@@ -5,7 +5,7 @@
 **公式URL： https://okadai-aistudio.com/**
 
 ## サイトの目的
-サークルの概要・活動内容・成果物・参加方法・問い合わせ先を、5ページで分かりやすく案内する。必要最低限から公開し、活動・成果に応じて随時更新する。
+サークルの概要・活動内容・成果物・参加方法・問い合わせ先を、主要ページで分かりやすく案内する。必要最低限から公開し、活動・成果に応じて随時更新する。
 
 **公開済みの現状と今後の引き継ぎ： [docs/SITE_STATUS.md](docs/SITE_STATUS.md)**（2026-11-22更新）
 
@@ -66,10 +66,10 @@ npx --yes cf@1.0.0-rc.2 deploy ./out --dry-run
 
 Workers Free では静的アセットへのリクエストは無料です。Workers Builds の Free 枠は月 3,000 分、同時 1 ビルドです。公開設定時に最新の上限を確認します。[Workers の料金](https://developers.cloudflare.com/workers/platform/pricing/)・[Workers Builds の上限](https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/)
 
-本番更新後は正式URL `https://okadai-aistudio.com/` で HTTPS、主要ページ、404、主要リンクを確認し、必要に応じて対象Issueへ記録します。公開済みの版に問題があれば Deployments から直前の正常な版へ戻します。初回で正常な旧版がない場合は公開を停止し、修正版を再検証します。[ロールバック手順](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/)
+本番更新後は正式URL `https://okadai-aistudio.com/` で HTTPS、主要ページ、プロジェクト一覧・詳細・立ち上げ案内、制作物、404、主要リンクを確認し、必要に応じて対象Issueへ記録します。公開済みの版に問題があれば Deployments から直前の正常な版へ戻します。初回で正常な旧版がない場合は公開を停止し、修正版を再検証します。[ロールバック手順](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/)
 
 ## 公開・運用方針
-- **一般公開済み**。サイトはトップ、紹介、活動、制作物、参加案内の5ページ。発起人がPC・スマートフォンで表示確認済み（本人報告）。
+- **一般公開済み**。サイトはトップ、紹介、活動、プロジェクト、制作物、参加案内（プロジェクト詳細・立ち上げ案内を含む）。発起人がPC・スマートフォンで表示確認済み（本人報告）。
 - 公式SNSは [X](https://x.com/okadaiaistudio) と [Instagram](https://www.instagram.com/okadai_ai_studio/) です。活動場所や日時の変更・中止は公式Xで案内します。活動開催中は施設の利用条件・定員に従って事前連絡なしで参加でき、学生からの質問・相談にはSNSのDMを利用できます。
 - Gmail `okadai.ai.dev@gmail.com` は大学関係者・企業・外部団体などとの対外連絡先。サイトには文字で表示し、メールボタンは設置しない。
 - 高画質ヒーロー画像：`public/mascot-hero.webp`（1200×1200px）。ヘッダーアイコンは従来の `public/mascot.webp` を使用。
