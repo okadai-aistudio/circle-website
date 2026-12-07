@@ -13,8 +13,38 @@ export type Project = {
 };
 
 // 公開承認済みの情報のみ。原本: okadai-aistudio/projects。
-// 初回プロジェクトは正式登録後に追加する。
-export const projects: readonly Project[] = [];
+export const projects: readonly Project[] = [
+  {
+    "slug": "kaitousimasu-operations",
+    "name": "回答します",
+    "description": "お題に自由に回答して楽しめる既存Webサービスを題材に、広報・企画・運営を実践するプロジェクトです。",
+    "purpose": "Webサービスの普及・運営を実践し、利用者のニーズやサービスを広める方法を学ぶ。",
+    "activityStatus": "企画中",
+    "recruitmentStatus": "募集中",
+    "roles": [
+      {
+        "name": "広報・マーケティング",
+        "description": "SNSでの宣伝、認知拡大、利用者獲得施策"
+      },
+      {
+        "name": "企画",
+        "description": "需要調査、サービスの改善案、新しい企画の検討"
+      },
+      {
+        "name": "運営",
+        "description": "サービスの運営方法、利用者の意見の分析"
+      },
+      {
+        "name": "デザイン",
+        "description": "宣伝素材やサービスのデザイン改善"
+      }
+    ],
+    "experience": "文理・経験不問。プログラミング経験がなくても参加できます。",
+    "activity": "需要調査、認知拡大・利用者獲得施策の検討、広報素材制作、運営・改善案の検討。活動場所は岡大AIStudioの活動場所（最新の日時・場所は公式サイトと公式Xを確認）、活動頻度は参加者と相談して決定します。サービスの本格的な運営再開は別途判断します。",
+    "updated": "2026-12-07",
+    "githubUrl": "https://github.com/okadai-aistudio/projects/tree/main/projects/kaitousimasu-operations"
+  }
+];
 
 export function projectHref(slug: string) {
   return `/projects/${slug}/`;
