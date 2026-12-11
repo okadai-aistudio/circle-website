@@ -1,8 +1,8 @@
 import Link from "next/link";
+import SiteIcon from "@/components/site-icon";
 import { site } from "@/data/site";
 
 const navigation = [
-  { href: "/", label: "ホーム" },
   { href: "/about/", label: "私たちについて" },
   { href: "/activities/", label: "活動内容・予定" },
   { href: "/projects/", label: "プロジェクト" },
@@ -15,12 +15,18 @@ export default function SiteHeader() {
     <header className="site-header">
       <div className="container header-content">
         <Link className="logo" href="/" aria-label={`${site.name} ホーム`}>
-          <img src="/mascot.webp" width="48" height="48" alt="" />
+          <img src="/mascot.webp" width="40" height="40" alt="" />
           <span>岡大<span className="logo-blue">AI</span>Studio</span>
         </Link>
         <nav className="main-nav" aria-label="メインナビゲーション">
-          {navigation.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
+          {navigation.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}
         </nav>
+        <details className="mobile-menu">
+          <summary><SiteIcon name="menu" size={19} /> メニュー</summary>
+          <nav className="mobile-nav" aria-label="メインナビゲーション">
+            {navigation.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
+          </nav>
+        </details>
       </div>
     </header>
   );

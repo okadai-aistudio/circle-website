@@ -40,20 +40,49 @@ export default async function ProjectsPage({ params }: Props) {
 function ProjectDetail({ project }: { project: Project }) {
   return (
     <>
-      <PageHeading english="PROJECT" title={project.name} description={project.description} />
-      <section className="content-section"><div className="container project-full">
-        <Link href="/projects/" className="text-arrow">← プロジェクト一覧</Link>
-        <p className="recruit-status">{project.activityStatus} / {project.recruitmentStatus}</p>
-        <h2>目的</h2><p>{project.purpose}</p>
-        <h2>活動内容</h2><p>{project.activity}</p>
-        {recruitingProjects.includes(project) ? <>
-          <h2>募集する役割</h2>
-          <div className="recruit-grid">{project.roles.map((role) => <article className="recruit-card" key={role.name}><h3>{role.name}</h3><p>{role.description}</p></article>)}</div>
-          <p>{project.experience}</p><h2>参加方法</h2><ProjectContact />
-        </> : <p>現在、このプロジェクトのメンバー募集は行っていません。</p>}
-        {project.githubUrl && <p><a className="text-arrow" href={project.githubUrl} target="_blank" rel="noopener noreferrer">公開GitHubリポジトリ ↗</a></p>}
-        <p className="page-footnote">最終更新日：{project.updated}</p>
-      </div></section>
+      <PageHeading title={project.name} description={project.description} />
+      <section className="content-section">
+        <div className="container project-full">
+          <Link href="/projects/" className="text-arrow">← プロジェクト一覧</Link>
+          <p className="recruit-status">{project.activityStatus} / {project.recruitmentStatus}</p>
+          <h2>目的</h2>
+          <p>{project.purpose}</p>
+          <h2>活動内容</h2>
+          <p>{project.activity}</p>
+          <Link href="/activities/#venue" className="text-arrow">基本の活動場所を確認する <span aria-hidden="true">→</span></Link>
+          {project.githubUrl && (
+            <a className="text-arrow" href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+              公開GitHubリポジトリ <span aria-hidden="true">↗</span>
+            </a>
+          )}
+          <p className="page-footnote">最終更新日：{project.updated}</p>
+        </div>
+      </section>
+
+      {recruitingProjects.includes(project) ? (
+        <section className="content-section tinted">
+          <div className="container project-full">
+            <h2>募集する役割</h2>
+            <div className="recruit-grid">
+              {project.roles.map((role) => (
+                <article className="recruit-card" key={role.name}>
+                  <h3>{role.name}</h3>
+                  <p>{role.description}</p>
+                </article>
+              ))}
+            </div>
+            <p>{project.experience}</p>
+            <h2>参加方法</h2>
+            <ProjectContact />
+          </div>
+        </section>
+      ) : (
+        <section className="content-section tinted" aria-label="募集状況">
+          <div className="container project-full">
+            <p>現在、このプロジェクトのメンバー募集は行っていません。</p>
+          </div>
+        </section>
+      )}
     </>
   );
 }

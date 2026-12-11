@@ -22,13 +22,13 @@ const values = [
 export default function About() {
   return (
     <>
-      <PageHeading english="ABOUT US" title="私たちについて" description={site.motto} />
+      <PageHeading title="私たちについて" description={site.motto} />
 
       <section className="content-section">
         <div className="container split-layout">
-          <div>
-            <p className="eyebrow">OUR STORY</p>
+          <div className="about-story">
             <h2>日常の中で、仲間とつくる場所。</h2>
+            <img src="/mascot-hero.webp" width="1200" height="1200" alt="岡大AIStudioの公式キャラクター" />
           </div>
           <div className="prose">
             <p>岡大AIStudioは、2026年11月に岡山大学の学生有志が設立した非公認のAI開発サークルです。普段から仲間と出会い、意見を交換し、一緒に作れる場所を目指して立ち上げました。</p>
@@ -50,7 +50,6 @@ export default function About() {
       <section className="content-section">
         <div className="container split-layout">
           <div>
-            <p className="eyebrow">LEARNING BY DOING</p>
             <h2>まず、作ってみる。</h2>
           </div>
           <div className="prose">
@@ -70,12 +69,10 @@ export default function About() {
               <p>{site.motto}</p>
             </div>
             <div className="value-card">
-              <b>MISSION</b>
               <h3>目的</h3>
               <p>AIによって広がった創造の可能性を誰もが活用し、自分の発想を自由に形にできる環境をつくる。</p>
             </div>
             <div className="value-card">
-              <b>VISION</b>
               <h3>ビジョン</h3>
               <p>専門分野や経験の壁を越え、学生が日常的に気軽に集まり、交流し、自由に開発できるコミュニティを目指す。</p>
             </div>
@@ -96,7 +93,6 @@ export default function About() {
       <section className="content-section">
         <div className="container split-layout">
           <div>
-            <p className="eyebrow">FUTURE</p>
             <h2>これからの活動</h2>
           </div>
           <div className="prose">

@@ -40,7 +40,7 @@ export const projects: readonly Project[] = [
       }
     ],
     "experience": "文理・経験不問。プログラミング経験がなくても参加できます。",
-    "activity": "需要調査、認知拡大・利用者獲得施策の検討、広報素材制作、運営・改善案の検討。活動場所は岡大AIStudioの活動場所（最新の日時・場所は公式サイトと公式Xを確認）、活動頻度は参加者と相談して決定します。サービスの本格的な運営再開は別途判断します。",
+    "activity": "需要調査、認知拡大・利用者獲得施策の検討、広報素材制作、運営・改善案の検討。岡大AIStudioの活動場所を利用し、活動頻度は参加者と相談して決定します。サービスの本格的な運営再開は別途判断します。",
     "updated": "2026-12-07",
     "githubUrl": "https://github.com/okadai-aistudio/projects/tree/main/projects/kaitousimasu-operations"
   }

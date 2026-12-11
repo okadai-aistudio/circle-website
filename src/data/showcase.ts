@@ -1,4 +1,4 @@
-type Showcase = {
+export type Showcase = {
   name: string;
   description: string;
   category: string;
