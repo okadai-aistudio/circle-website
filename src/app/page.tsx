@@ -1,7 +1,12 @@
 import Link from "next/link";
 import ProjectCard from "@/components/project-card";
+import ShowcaseCard from "@/components/showcase-card";
+import SiteIcon, { type SiteIconName } from "@/components/site-icon";
+import StudioMedia from "@/components/studio-media";
 import { recruitingProjects } from "@/data/projects";
-import { scheduleHref, site } from "@/data/site";
+import { showcase } from "@/data/showcase";
+import { activityLocation, scheduleHref, site } from "@/data/site";
+import { studioImages } from "@/data/studio-media";
 import { pageMetadata } from "@/lib/page-metadata";
 
 export const metadata = pageMetadata(
@@ -9,83 +14,137 @@ export const metadata = pageMetadata(
   "岡大AIStudioは岡山大学の学生有志による非公認AI開発サークルです。文理や経験を問わず、AIを学び、自由に開発し、成果を共有します。",
 );
 
-const features = [
-  { title: "自由開発", detail: "作りたいものを、自分のペースで形にする。", href: "/activities/#development" },
-  { title: "勉強会", detail: "AIやプログラミングなど、開発に役立つ知識を学ぶ。", href: "/activities/#study" },
-  { title: "情報交換", detail: "ニュースやアイデアを持ち寄り、開発の相談をする。", href: "/activities/#exchange" },
-  { title: "成果発表", detail: "希望する人が、作品や開発中の発見を共有する。", href: "/activities/#showcase" },
+const fields = [
+  { title: "Web・アプリ", detail: "欲しかったサービスを形に。", image: "web", icon: "devices", tone: "blue" },
+  { title: "AI", detail: "AIの可能性を探り、新しいものをつくる。", image: "ai", icon: "network", tone: "green" },
+  { title: "ゲーム・エンタメ", detail: "自分のアイデアで、遊びをつくる。", image: "games", icon: "game", tone: "yellow" },
+  { title: "自由なものづくり", detail: "分野にとらわれず、好きなものを。", image: "making", icon: "shapes", tone: "purple" },
+] as const;
+
+const activities: { title: string; detail: string; id: string; icon: SiteIconName; tone: string }[] = [
+  { title: "自由開発", detail: "作りたいものを、自分のペースで形にする。", id: "development", icon: "code", tone: "blue" },
+  { title: "勉強会", detail: "AIやプログラミングなど、開発に役立つ知識を学ぶ。", id: "study", icon: "book", tone: "yellow" },
+  { title: "情報交換", detail: "ニュースやアイデアを持ち寄り、開発の相談をする。", id: "exchange", icon: "chat", tone: "green" },
+  { title: "成果発表", detail: "希望する人が、作品や開発中の発見を共有する。", id: "showcase", icon: "presentation", tone: "purple" },
 ];
 
 export default function Home() {
+  const featuredWork = showcase[0];
+
   return (
     <>
       <section className="home-hero">
-        <div className="container hero-grid">
-          <div className="hero-content">
-            <p className="eyebrow">OKAYAMA UNIVERSITY · AI COMMUNITY</p>
-            <p className="small-chip">2026年11月設立 / 非公認サークル</p>
-            <h1>誰もが、<br /><em>自由に創造できる。</em></h1>
-            <p className="hero-subtitle">{site.tagline}</p>
-            <p className="hero-body">岡大AIStudioは、文理や経験を問わず、AIやものづくりに興味を持つ学生が気軽に集まり、個人でも仲間とでも、自由に作り、広められる場所を目指しています。</p>
-            <div className="hero-cta">
-              <Link href="/projects/" className="primary-link">プロジェクトを探す <span aria-hidden="true">→</span></Link>
-              <Link href={scheduleHref} className="plain-link">活動予定を見る <span aria-hidden="true">→</span></Link>
+        <div className="container">
+          <div className="hero-copy">
+            <p className="hero-kicker">岡山大学の学生によるAI開発コミュニティ</p>
+            <h1><span>誰もが、</span><span>自由に創造できる。</span></h1>
+            <p className="hero-tagline">{site.tagline}</p>
+            <p>文理や経験を問わず、AIやものづくりに興味を持つ学生が集まり、個人でも仲間とでも、自由に作って共有する場所を目指しています。</p>
+            <div className="action-group">
+              <Link href={scheduleHref} className="primary-link">活動予定を見る <SiteIcon name="arrow" size={18} /></Link>
+              <Link href="/join/" className="secondary-link">参加案内</Link>
+              <Link href="/about/" className="text-arrow">私たちについて</Link>
             </div>
           </div>
-          <div className="hero-visual">
-            <div className="mascot-disc">
-              <img src="/mascot-hero.webp" width="1200" height="1200" alt="青と黄色の回路模様の帽子をかぶった岡大AIStudioのキャラクター" />
-            </div>
-            <span className="decoration decoration-one" aria-hidden="true" />
-            <span className="decoration decoration-two" aria-hidden="true" />
+          <div className="hero-media tone-blue">
+            <StudioMedia image={studioImages.hero} width={1920} height={1080} icon="idea" eager />
           </div>
         </div>
       </section>
 
-      <section className="home-section">
+      <div className="container">
+        <Link href={scheduleHref} className="schedule-banner tone-blue">
+          <span className="icon-tile"><SiteIcon name="calendar" size={28} /></span>
+          <span><strong>活動予定をチェック</strong><span>開催日時と基本の活動場所を確認できます。</span></span>
+          <SiteIcon name="arrow" size={20} />
+        </Link>
+      </div>
+
+      <section className="content-section">
         <div className="container">
-          <div className="section-top"><h2>あなたは何をしたい？</h2></div>
-          <div className="feature-grid">
-            {[{title:"自分で作りたい",detail:"自由に個人開発する。",href:"/activities/#development"},{title:"仲間を集めたい",detail:"1人からプロジェクトを立ち上げる。",href:"/projects/new/"},{title:"何かに参加したい",detail:"興味のある活動を探す。",href:"/projects/"},{title:"まずは学びたい",detail:"勉強会や交流に参加する。",href:"/activities/#study"}].map((item) => <Link key={item.href} href={item.href} className="feature-card"><h3>{item.title}</h3><p>{item.detail}</p><span className="feature-arrow" aria-hidden="true">→</span></Link>)}
+          <div className="section-top">
+            <h2>何をつくってみたい？</h2>
+            <p>身近なアイデアから、まだ誰も見たことのないものまで。</p>
           </div>
-          <h2>募集中のプロジェクト</h2>
-          {recruitingProjects.length ? <div className="recruit-grid">{recruitingProjects.slice(0,3).map((project) => <ProjectCard project={project} key={project.slug} />)}</div> : <p className="project-intro">募集情報は準備中です。プロジェクトの提案や参加についてご相談いただけます。</p>}
-          <p><Link href="/projects/" className="text-arrow">すべてのプロジェクトを見る →</Link></p>
-        </div>
-      </section>
-
-      <section className="content-section tinted home-join">
-        <div className="container highlight-inner">
-          <div>
-            <h2>飛び込み参加、大歓迎。</h2>
-            <p>活動開催中は、事前連絡なしで参加できます。参加前に日時・場所と公式Xの最新案内を確認し、施設の利用条件・定員に従ってお越しください。</p>
-          </div>
-          <Link href="/join/" className="secondary-link">参加案内を見る <span aria-hidden="true">→</span></Link>
-        </div>
-      </section>
-
-      <section className="home-section">
-        <div className="container">
-          <div className="section-top"><h2>岡大AIStudioの活動</h2></div>
-          <div className="feature-grid">
-            {features.map((feature) => (
-              <Link className="feature-card" key={feature.href} href={feature.href}>
-                <h3>{feature.title}</h3>
-                <p>{feature.detail}</p>
-                <span className="feature-arrow" aria-hidden="true">→</span>
-              </Link>
+          <ul className="field-grid" role="list">
+            {fields.map((field) => (
+              <li className={`field-card tone-${field.tone}`} key={field.image}>
+                <StudioMedia image={studioImages[field.image]} width={1600} height={1200} icon={field.icon} />
+                <div className="field-copy"><h3>{field.title}</h3><p>{field.detail}</p></div>
+              </li>
             ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="content-section tinted">
+        <div className="container">
+          <div className="section-top">
+            <h2>まず、作ってみる。</h2>
+            <p>作りたいものから始めて、試すうちに出会った疑問を仲間と考える。AIも活用しながら、必要な知識や技術を身につけていきます。</p>
+          </div>
+          <div className="learning-media tone-green">
+            <StudioMedia image={studioImages.learning} width={1920} height={1080} icon="code" />
+          </div>
+          <Link href="/about/" className="text-arrow section-link">私たちの考え方 <SiteIcon name="arrow" size={18} /></Link>
+        </div>
+      </section>
+
+      <section className="content-section">
+        <div className="container">
+          <div className="section-top"><h2>学ぶ。つくる。つながる。</h2></div>
+          <ul className="home-activities" role="list">
+            {activities.map((activity) => (
+              <li key={activity.id}>
+                <Link href={`/activities/#${activity.id}`} className={`activity-link tone-${activity.tone}`}>
+                  <span className="icon-tile"><SiteIcon name={activity.icon} /></span>
+                  <span><strong>{activity.title}</strong><span>{activity.detail}</span></span>
+                  <SiteIcon name="arrow" size={18} />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="content-section project-band">
+        <div className="container">
+          <div className="section-top">
+            <h2>募集中のプロジェクト</h2>
+            <p>興味のある活動に加わったり、自分のアイデアで仲間を募ったりできます。</p>
+          </div>
+          {recruitingProjects.length > 0 ? (
+            <div className="recruit-grid project-grid">{recruitingProjects.slice(0, 3).map((project) => <ProjectCard project={project} key={project.slug} />)}</div>
+          ) : <p className="recruit-card">現在、掲載する募集情報を準備しています。</p>}
+          <div className="action-group section-link">
+            <Link href="/projects/" className="primary-link">プロジェクト一覧 <SiteIcon name="arrow" size={18} /></Link>
+            <Link href="/projects/new/" className="secondary-link">立ち上げ案内</Link>
           </div>
         </div>
       </section>
 
-      <section className="highlight-section">
-        <div className="container highlight-inner">
-          <div>
-            <h2>メンバーの制作物</h2>
-            <p>メンバーの個人・共同開発の作品を紹介します。最初の掲載作品は、発起人が個人で開発したWebサービス「回答します」です。</p>
+      <section className="content-section">
+        <div className="container">
+          <div className="section-top"><h2>メンバーの制作物</h2></div>
+          {featuredWork && (
+            <div className="showcase-grid">
+              <ShowcaseCard work={featuredWork} featured />
+            </div>
+          )}
+          <Link href="/showcase/" className="text-arrow section-link">制作物を見る <SiteIcon name="arrow" size={18} /></Link>
+        </div>
+      </section>
+
+      <section className="content-section home-join">
+        <div className="container">
+          <span className="join-icon"><SiteIcon name="door" size={35} /></span>
+          <h2>最初の一歩は、気軽に。</h2>
+          <p>初心者歓迎。{activityLocation.dropIn}</p>
+          <p>当日の居場所は公式SNSのDMへ。混雑などによる場所の変更は<a href={site.x} target="_blank" rel="noopener noreferrer">公式X</a>でお知らせします。</p>
+          <div className="action-group">
+            <Link href={scheduleHref} className="primary-link">活動予定を見る <SiteIcon name="arrow" size={18} /></Link>
+            <Link href="/join/" className="text-arrow">参加案内を見る <SiteIcon name="arrow" size={18} /></Link>
           </div>
-          <Link href="/showcase/" className="secondary-link">制作物を見る <span aria-hidden="true">→</span></Link>
         </div>
       </section>
     </>
