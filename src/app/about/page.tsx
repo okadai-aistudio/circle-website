@@ -16,7 +16,7 @@ const values = [
   { name: "実践", description: "制作や試行錯誤を通じて学ぶ。" },
   { name: "創造", description: "枠にとらわれず、自分の発想を形にする。" },
   { name: "交流", description: "日常的に集まり、アイデアや発見を共有する。" },
-  { name: "着実な挑戦", description: "自分のペースで、一つずつ挑戦を重ねる。" },
+  { name: "着実な挑戦", description: "失敗を恐れず、うまくいかないときも焦らず、自分のペースで挑戦を続ける。" },
 ];
 
 export default function About() {

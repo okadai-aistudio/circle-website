@@ -4,7 +4,12 @@ const strokeIcons = {
   calendar: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18m-13 5h2m4 0h2" /></>,
   code: <path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18" />,
   devices: <><rect x="2" y="4" width="15" height="11" rx="2" /><rect x="14" y="9" width="8" height="12" rx="2" /><path d="M2 19h8" /></>,
-  robot: <><rect x="4" y="7" width="16" height="13" rx="4" /><path d="M12 7V3M9 3h6M2 12v4m20-4v4m-13-3v1m6-1v1" /></>,
+  network: <>
+    <path d="m6.5 7.5 3.5 3m7.5-3-3.5 3m-7.5 6 3.5-3m7.5 3-3.5-3" />
+    <circle cx="5" cy="6" r="2" /><circle cx="19" cy="6" r="2" />
+    <circle cx="12" cy="12" r="2.5" />
+    <circle cx="5" cy="18" r="2" /><circle cx="19" cy="18" r="2" />
+  </>,
   game: <><path d="M7 7h10a4 4 0 0 1 4 3l1 6a2.5 2.5 0 0 1-4 2l-3-2H9l-3 2a2.5 2.5 0 0 1-4-2l1-6a4 4 0 0 1 4-3Z" /><path d="M6 12h4m-2-2v4m8-2h.01m3-2h.01" /></>,
   shapes: <><circle cx="7" cy="7" r="4" /><rect x="13" y="3" width="8" height="8" rx="1" /><path d="m12 13 5 8H7z" /></>,
   book: <path d="M12 6v15M3 4c4 0 7 0 9 2 2-2 5-2 9-2v14c-4 0-7 0-9 3-2-3-5-3-9-3Z" />,

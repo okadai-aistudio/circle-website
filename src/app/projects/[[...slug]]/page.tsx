@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHeading from "@/components/page-heading";
 import ProjectContact from "@/components/project-contact";
+import ProjectMedia from "@/components/project-media";
 import { projects, projectHref, recruitingProjects, type Project } from "@/data/projects";
 import { pageMetadata } from "@/lib/page-metadata";
 import ProjectList from "../project-list";
@@ -45,6 +46,7 @@ function ProjectDetail({ project }: { project: Project }) {
         <div className="container project-full">
           <Link href="/projects/" className="text-arrow">← プロジェクト一覧</Link>
           <p className="recruit-status">{project.activityStatus} / {project.recruitmentStatus}</p>
+          <ProjectMedia image={project.image} eager />
           <h2>目的</h2>
           <p>{project.purpose}</p>
           <h2>活動内容</h2>

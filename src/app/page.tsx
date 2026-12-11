@@ -16,7 +16,7 @@ export const metadata = pageMetadata(
 
 const fields = [
   { title: "Web・アプリ", detail: "欲しかったサービスを形に。", image: "web", icon: "devices", tone: "blue" },
-  { title: "AI・ロボティクス", detail: "新しい技術を試してみる。", image: "robotics", icon: "robot", tone: "green" },
+  { title: "AI", detail: "AIの可能性を探り、新しいものをつくる。", image: "ai", icon: "network", tone: "green" },
   { title: "ゲーム・エンタメ", detail: "自分のアイデアで、遊びをつくる。", image: "games", icon: "game", tone: "yellow" },
   { title: "自由なものづくり", detail: "分野にとらわれず、好きなものを。", image: "making", icon: "shapes", tone: "purple" },
 ] as const;
@@ -114,7 +114,7 @@ export default function Home() {
             <p>興味のある活動に加わったり、自分のアイデアで仲間を募ったりできます。</p>
           </div>
           {recruitingProjects.length > 0 ? (
-            <div className="recruit-grid">{recruitingProjects.slice(0, 3).map((project) => <ProjectCard project={project} key={project.slug} />)}</div>
+            <div className="recruit-grid project-grid">{recruitingProjects.slice(0, 3).map((project) => <ProjectCard project={project} key={project.slug} />)}</div>
           ) : <p className="recruit-card">現在、掲載する募集情報を準備しています。</p>}
           <div className="action-group section-link">
             <Link href="/projects/" className="primary-link">プロジェクト一覧 <SiteIcon name="arrow" size={18} /></Link>

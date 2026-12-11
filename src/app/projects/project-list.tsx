@@ -12,8 +12,8 @@ export default function ProjectList() {
         <div className="container">
           <h2>募集中のプロジェクト</h2>
           <p className="project-intro">開発だけでなく、企画・デザイン・広報・運営など、さまざまな形で参加できます。</p>
-          {recruitingProjects.length ? <div className="recruit-grid">{recruitingProjects.map((project) => <ProjectCard key={project.slug} project={project} />)}</div> : <p className="recruit-card">現在、掲載する募集情報を準備しています。アイデアや参加についてはお気軽にご相談ください。</p>}
-          {others.length > 0 && <><h2>その他のプロジェクト</h2><div className="recruit-grid">{others.map((project) => <ProjectCard key={project.slug} project={project} />)}</div></>}
+          {recruitingProjects.length ? <div className="recruit-grid project-grid">{recruitingProjects.map((project) => <ProjectCard key={project.slug} project={project} />)}</div> : <p className="recruit-card">現在、掲載する募集情報を準備しています。アイデアや参加についてはお気軽にご相談ください。</p>}
+          {others.length > 0 && <><h2>その他のプロジェクト</h2><div className="recruit-grid project-grid">{others.map((project) => <ProjectCard key={project.slug} project={project} />)}</div></>}
           <p className="page-footnote">完成した作品や個人制作は <Link href="/showcase/">制作物紹介</Link> へ。</p>
         </div>
       </section>

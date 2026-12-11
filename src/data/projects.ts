@@ -10,6 +10,7 @@ export type Project = {
   activity: string;
   updated: string;
   githubUrl?: string;
+  image?: { src: string; alt: string; width: number; height: number };
 };
 
 // 公開承認済みの情報のみ。原本: okadai-aistudio/projects。

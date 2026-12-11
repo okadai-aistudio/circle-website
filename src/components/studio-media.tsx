@@ -1,7 +1,7 @@
 import SiteIcon, { type SiteIconName } from "@/components/site-icon";
 
 type StudioMediaProps = {
-  image?: { src: string; alt: string };
+  image?: { src: string; alt: string; width?: number; height?: number };
   width: number;
   height: number;
   icon: SiteIconName;
@@ -12,7 +12,7 @@ export default function StudioMedia({ image, width, height, icon, eager }: Studi
   return (
     <div className="studio-media" style={{ aspectRatio: `${width} / ${height}` }}>
       {image ? (
-        <img {...image} width={width} height={height} loading={eager ? "eager" : "lazy"} />
+        <img src={image.src} alt={image.alt} width={image.width ?? width} height={image.height ?? height} loading={eager ? "eager" : "lazy"} />
       ) : (
         <div className="studio-placeholder" aria-hidden="true"><SiteIcon name={icon} size={64} /></div>
       )}

@@ -183,6 +183,12 @@ svg { flex: none; vertical-align: middle; }
 .project-intro { margin-bottom: 22px; }
 .recruit-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr)); }
 .recruit-grid + h2 { margin-top: 38px; }
+.project-grid:has(> :only-child) { grid-template-columns: minmax(0, 720px); }
+.project-card { padding: 0; overflow: hidden; }
+.project-card-content { padding: clamp(18px, 3vw, 30px); }
+.project-card .text-arrow:focus-visible { outline-offset: 2px; }
+.project-media { overflow: hidden; }
+.project-full .project-media { margin-top: 16px; border-radius: var(--radius); }
 .recruit-card p { color: var(--muted); }
 .recruit-card h3 { margin-block: 7px; }
 .recruit-card .recruit-status, .recruit-status { color: var(--blue); font-size: 14px; font-weight: 800; }
