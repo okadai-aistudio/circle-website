@@ -1,25 +1,19 @@
 import SiteIcon from "@/components/site-icon";
+import StudioMedia from "@/components/studio-media";
 import type { Showcase } from "@/data/showcase";
 
 export default function ShowcaseCard({ work, featured = false }: { work: Showcase; featured?: boolean }) {
   const Title = featured ? "h3" : "h2";
 
   return (
-    <article className={featured ? "showcase-card showcase-card-featured" : "showcase-card"}>
-      {work.image ? (
-        <div className="showcase-art showcase-art-image"><img {...work.image} loading="lazy" /></div>
-      ) : (
-        <div className="showcase-art" aria-hidden="true">
-          <div className="showcase-cover">
-            <span className="showcase-cover-dots"><i /><i /><i /></span>
-            <strong>{work.name}</strong>
-          </div>
-        </div>
-      )}
-      <div className="showcase-detail">
-        <p className="work-category">{work.category}</p>
+    <article className="media-card showcase-card">
+      <div className="showcase-media tone-blue">
+        <StudioMedia image={work.image} width={1600} height={900} icon="presentation" />
+      </div>
+      <div className="media-card-content">
         <Title>{work.name}</Title>
         <p>{work.description}</p>
+        <p className="work-category">{work.category}</p>
         <p>{work.creator}</p>
         {work.status && <p className="work-status">{work.status}</p>}
         <div className="action-group">

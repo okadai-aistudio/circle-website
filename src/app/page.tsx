@@ -126,7 +126,11 @@ export default function Home() {
       <section className="content-section">
         <div className="container">
           <div className="section-top"><h2>メンバーの制作物</h2></div>
-          {featuredWork && <ShowcaseCard work={featuredWork} featured />}
+          {featuredWork && (
+            <div className="showcase-grid">
+              <ShowcaseCard work={featuredWork} featured />
+            </div>
+          )}
           <Link href="/showcase/" className="text-arrow section-link">制作物を見る <SiteIcon name="arrow" size={18} /></Link>
         </div>
       </section>

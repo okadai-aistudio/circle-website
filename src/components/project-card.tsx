@@ -4,9 +4,9 @@ import { projectHref, type Project } from "@/data/projects";
 
 export default function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="recruit-card project-card">
+    <article className="media-card project-card">
       <ProjectMedia image={project.image} />
-      <div className="project-card-content">
+      <div className="media-card-content">
         <p className="recruit-status">{project.activityStatus} / {project.recruitmentStatus}</p>
         <h3>{project.name}</h3>
         <p>{project.description}</p>

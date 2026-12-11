@@ -18,7 +18,14 @@
 
 1. 制作者の公開同意を得て、氏名・画像・公開リンクの掲載範囲と画像の利用権を確認します。
 2. [src/data/showcase.ts](../src/data/showcase.ts) の `showcase` に作品を追加します。`name`（作品名）、`description`（説明）、`category`（種別）、`creator`（公開用の制作者表記）、`url`（作品の公開URL）を設定します。個人制作・共同制作は `creator` で区別できます。
-3. 画像を掲載する場合は `public/projects/` に置き、`image` に `src`（`/projects/...`）、`alt`、`width`、`height` を設定します。画像を省略すると作品名のカードが表示されます。公開リポジトリへのリンクを掲載する場合は `githubUrl` を指定します。
+3. 公開リポジトリへのリンクを掲載する場合は `githubUrl` を指定します。
+
+### 制作物の画像を登録・差し替えする
+
+1. 公開承認済みの画像を `public/projects/` に置きます。WebP形式・1600×900px（16:9）を推奨します。
+2. [src/data/showcase.ts](../src/data/showcase.ts) で対象作品の `image` に `src`（例 `/projects/example-work.webp`）、画像の内容を伝える `alt`、実際の幅 `width` と高さ `height`（px）を設定します。
+3. 差し替え時は、新しい画像に合わせてURL・代替テキスト・寸法を確認します。ホームと制作物一覧に同じ画像が表示されます。縦長や横長の画像も16:9の枠内に全体を表示します。`image` を省略するとプレースホルダーが表示されます。
+4. 画像とデータは同じPRに含めます。静的ビルド後に、両ページで作品情報・画像全体・関連リンクをPCとスマートフォンで確認します。
 
 ## PR前の確認
 
