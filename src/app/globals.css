@@ -189,6 +189,8 @@ svg { flex: none; vertical-align: middle; }
 .project-grid:has(> :only-child), .showcase-grid:has(> :only-child) { grid-template-columns: minmax(0, 720px); }
 .media-card { overflow: hidden; }
 .media-card .text-arrow:focus-visible { outline-offset: 2px; }
+.project-card-text { align-self: start; }
+.project-description p + p { margin-top: 1em; }
 .project-media { overflow: hidden; }
 .project-full .project-media { margin-top: 16px; border-radius: var(--radius); }
 .recruit-card p, .media-card-content p { color: var(--muted); }

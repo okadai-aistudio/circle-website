@@ -46,22 +46,25 @@ function ProjectDetail({ project }: { project: Project }) {
         <div className="container project-full">
           <Link href="/projects/" className="text-arrow">← プロジェクト一覧</Link>
           <p className="recruit-status">{project.activityStatus} / {project.recruitmentStatus}</p>
-          <ProjectMedia image={project.image} eager />
+          {project.image && <ProjectMedia image={project.image} eager />}
+          {project.introduction.length > 0 && (
+            <div className="project-description">
+              {project.introduction.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+            </div>
+          )}
           <h2>目的</h2>
           <p>{project.purpose}</p>
           <h2>活動内容</h2>
           <p>{project.activity}</p>
           <Link href="/activities/#venue" className="text-arrow">基本の活動場所を確認する <span aria-hidden="true">→</span></Link>
-          {project.githubUrl && (
-            <a className="text-arrow" href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-              公開GitHubリポジトリ <span aria-hidden="true">↗</span>
-            </a>
-          )}
+          <a className="text-arrow" href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+            GitHubの登録情報 <span aria-hidden="true">↗</span>
+          </a>
           <p className="page-footnote">最終更新日：{project.updated}</p>
         </div>
       </section>
 
-      {recruitingProjects.includes(project) ? (
+      {project.recruitment && recruitingProjects.includes(project) ? (
         <section className="content-section tinted">
           <div className="container project-full">
             <h2>募集する役割</h2>
@@ -73,7 +76,9 @@ function ProjectDetail({ project }: { project: Project }) {
                 </article>
               ))}
             </div>
-            <p>{project.experience}</p>
+            <p>{project.recruitment.experience}</p>
+            <p>活動場所：{project.recruitment.location}</p>
+            <p>活動頻度：{project.recruitment.frequency}</p>
             <h2>参加方法</h2>
             <ProjectContact />
           </div>
