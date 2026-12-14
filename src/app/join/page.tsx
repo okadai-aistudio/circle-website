@@ -1,6 +1,7 @@
 import Link from "next/link";
+import ActivityVenue from "@/components/activity-venue";
 import PageHeading from "@/components/page-heading";
-import { scheduleHref, site } from "@/data/site";
+import { activityLocation, scheduleHref, site } from "@/data/site";
 import { pageMetadata } from "@/lib/page-metadata";
 
 export const metadata = pageMetadata(
@@ -12,28 +13,46 @@ export const metadata = pageMetadata(
 export default function Join() {
   return (
     <>
-      <PageHeading english="JOIN US" title="参加案内" description="思い立ったら、気軽に参加しよう。" />
+      <PageHeading title="参加案内" description="思い立ったら、気軽に参加しよう。" />
       <section className="content-section">
         <div className="container split-layout">
           <div><h2>飛び込み参加、大歓迎。</h2></div>
           <div className="prose">
             <p>岡山大学の学生なら、文理・学部・学年・経験を問わず参加できます。初めての方も、作りたいものがまだ決まっていない方も歓迎です。</p>
-            <p>活動開催中は、事前予約・事前連絡は不要です。途中参加・途中退出ができ、都合の合う回だけ参加できます。施設の利用条件・定員に従ってご参加ください。</p>
+            <p>{activityLocation.dropIn} 途中参加・途中退出ができ、都合の合う回だけ参加できます。</p>
           </div>
         </div>
       </section>
 
-      <section className="content-section tinted"><div className="container split-layout"><div><h2>プロジェクトから参加する</h2></div><div className="prose"><p>興味のあるプロジェクトを見つけたら、SNSのDMや活動時間中に相談できます。見学・相談時にGitHubは不要です。</p><p><Link href="/projects/" className="text-arrow">プロジェクト一覧 →</Link></p><Link href="/projects/new/" className="text-arrow">プロジェクトを立ち上げる →</Link></div></div></section>
+      <section className="content-section tinted">
+        <div className="container split-layout">
+          <div><h2>プロジェクトから参加する</h2></div>
+          <div className="prose">
+            <p>興味のあるプロジェクトを見つけたら、SNSのDMや活動時間中に相談できます。見学・相談時にGitHubは不要です。</p>
+            <div className="action-group">
+              <Link href="/projects/" className="primary-link">プロジェクト一覧</Link>
+              <Link href="/projects/new/" className="secondary-link">立ち上げ案内</Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section className="content-section">
         <div className="container split-layout">
           <div><h2>参加までの流れ</h2></div>
           <ol className="join-steps">
             <li><Link href={scheduleHref}>月間活動予定を開く</Link></li>
-            <li>参加したい回の日時・場所を確認する</li>
-            <li><a href={site.x} target="_blank" rel="noopener noreferrer">公式Xで場所・日時の変更や中止のお知らせを確認する <span aria-hidden="true">↗</span></a></li>
-            <li>開催時間中に、会場へ直接行く</li>
+            <li>参加したい回の日時と基本の活動場所を確認する</li>
+            <li><a href={site.x} target="_blank" rel="noopener noreferrer">公式Xで場所・日時の変更や中止を確認する <span aria-hidden="true">↗</span></a></li>
+            <li>開催時間中に会場へ直接行く。詳しい居場所は必要に応じて公式SNSのDMなどで確認する</li>
           </ol>
+        </div>
+      </section>
+
+      <section className="content-section tinted">
+        <div className="container split-layout">
+          <div><h2>基本の活動場所</h2></div>
+          <ActivityVenue />
         </div>
       </section>
 

@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
+import ActivityVenue from "@/components/activity-venue";
+import SiteIcon from "@/components/site-icon";
 import { site } from "@/data/site";
 import type { ScheduleImage } from "@/lib/schedule-images.mjs";
 
@@ -44,6 +46,12 @@ export default function ActivitySchedule({ scheduleImages }: { scheduleImages: r
     <section className="content-section schedule-section" id="schedule" aria-labelledby="schedule-heading">
       <div className="container">
         <h2 id="schedule-heading">月間活動予定</h2>
+        <div className="schedule-notice" id="venue">
+          <h3>基本の活動場所</h3>
+          <ActivityVenue />
+          <p>活動日時は月間予定表をご確認ください。日時の変更や中止も公式Xでお知らせします。</p>
+          <a className="text-arrow" href={site.x} target="_blank" rel="noopener noreferrer">公式Xで最新情報を見る <SiteIcon name="external" size={16} /></a>
+        </div>
         <div className="schedule-picker">
           <label htmlFor="schedule-month">表示する年月</label>
           <select
@@ -68,7 +76,7 @@ export default function ActivitySchedule({ scheduleImages }: { scheduleImages: r
         {schedule && (
           <a className="schedule-image-link" href={schedule.src} target="_blank" rel="noopener noreferrer">
             <img src={schedule.src} width={schedule.width} height={schedule.height} alt={`${monthLabel(schedule.month)}の活動予定表`} />
-            <span>画像を拡大（新しいタブ） <span aria-hidden="true">↗</span></span>
+            <span>画像を拡大（新しいタブ） <SiteIcon name="external" size={16} /></span>
           </a>
         )}
         {scheduleImages.length > 0 && (
@@ -81,10 +89,6 @@ export default function ActivitySchedule({ scheduleImages }: { scheduleImages: r
             </ul>
           </noscript>
         )}
-        <div className="schedule-notice">
-          <p>活動場所は、施設の予約状況などによって変更になることがあります。活動場所や開催日時の変更・中止については、公式Xでお知らせしています。参加前に、公式Xで最新の活動情報をご確認ください。</p>
-          <a className="text-arrow" href={site.x} target="_blank" rel="noopener noreferrer">公式Xで最新情報を見る <span aria-hidden="true">↗</span></a>
-        </div>
       </div>
     </section>
   );

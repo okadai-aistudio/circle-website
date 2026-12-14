@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ActivitySchedule from "@/components/activity-schedule";
 import PageHeading from "@/components/page-heading";
+import { activityLocation } from "@/data/site";
 import { pageMetadata } from "@/lib/page-metadata";
 import { loadScheduleImages } from "@/lib/schedule-images.mjs";
 
@@ -40,7 +41,7 @@ export default async function Activities() {
 
   return (
     <>
-      <PageHeading english="OUR ACTIVITIES" title="活動内容" description="作りたいものから、始めよう。" />
+      <PageHeading title="活動内容" description="作りたいものから、始めよう。" />
       <ActivitySchedule scheduleImages={scheduleImages} />
 
       <section className="content-section tinted" id="development">
@@ -71,7 +72,7 @@ export default async function Activities() {
         <div className="container highlight-inner">
           <div>
             <h2>開催中は飛び込み参加できます</h2>
-            <p>施設の利用条件・定員に従い、開催日時と場所を公式Xで確認してからお越しください。</p>
+            <p>{activityLocation.dropIn}</p>
           </div>
           <Link href="/join/" className="secondary-link">参加案内を見る <span aria-hidden="true">→</span></Link>
         </div>
