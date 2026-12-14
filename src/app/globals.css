@@ -90,6 +90,7 @@ svg { flex: none; vertical-align: middle; }
 .studio-media { position: relative; overflow: hidden; background: var(--media-bg); color: var(--tone-ink); }
 .studio-media img, .studio-placeholder { display: block; width: 100%; height: 100%; }
 .studio-media img { object-fit: cover; }
+.hero-media .studio-media img, .learning-media .studio-media img { object-fit: contain; }
 .studio-placeholder { display: grid; place-items: center; }
 .studio-placeholder svg { width: clamp(39px, 10vw, 76px); height: auto; }
 .hero-media, .learning-media { overflow: hidden; border-radius: var(--radius); }
