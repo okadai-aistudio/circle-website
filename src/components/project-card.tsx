@@ -4,8 +4,8 @@ import { projectHref, type Project } from "@/data/projects";
 
 export default function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="media-card project-card">
-      <ProjectMedia image={project.image} />
+    <article className={project.image ? "media-card project-card" : "media-card project-card project-card-text"}>
+      {project.image && <ProjectMedia image={project.image} />}
       <div className="media-card-content">
         <p className="recruit-status">{project.activityStatus} / {project.recruitmentStatus}</p>
         <h3>{project.name}</h3>
@@ -15,7 +15,7 @@ export default function ProjectCard({ project }: { project: Project }) {
             {project.roles.map((role) => <li key={role.name}>{role.name}</li>)}
           </ul>
         )}
-        <p>{project.experience}</p>
+        {project.recruitment && <p>{project.recruitment.experience}</p>}
         <Link href={projectHref(project.slug)} className="text-arrow">
           詳細を見る（{project.name}） <span aria-hidden="true">→</span>
         </Link>

@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node scripts/schedule-images.mjs prepare && next dev",
-    "build": "node scripts/schedule-images.mjs prepare && next build && node scripts/schedule-images.mjs check",
-    "typecheck": "next typegen && tsc --noEmit"
+    "dev": "node scripts/project-registry.mjs prepare && node scripts/schedule-images.mjs prepare && next dev",
+    "build": "node scripts/project-registry.mjs prepare && node scripts/schedule-images.mjs prepare && next build && node scripts/schedule-images.mjs check && node scripts/project-registry.mjs check",
+    "typecheck": "node scripts/project-registry.mjs prepare && next typegen && tsc --noEmit"
   },
   "dependencies": {
     "next": "^16.0.0",
