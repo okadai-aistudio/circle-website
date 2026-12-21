@@ -29,8 +29,9 @@ export default function Showcase() {
             <h2>学習成果物</h2>
             <p>小さなプログラムや学習実験も、学びの記録として共有します。</p>
           </div>
-          <p className="project-intro">C言語などを学びながら、自分で書いたコードをGitHubで公開・共有する取り組みを準備しています。公開を希望したメンバーの成果物を順次掲載します。</p>
-          <p className="page-footnote"><a href={`${site.github}/projects/tree/main/learning`} target="_blank" rel="noopener noreferrer">学習成果物一覧・共有方法（GitHub）</a>を見る</p>
+          <p className="project-intro">C言語の学習プログラム21本をGitHubで公開しています。各章・節のコードを、学びの記録として紹介します。</p>
+          <p className="page-footnote"><a href={`${site.github}/projects/tree/main/learning/curriculum`} target="_blank" rel="noopener noreferrer">C/C++の学習カリキュラムを見る（GitHub）</a></p>
+          <p className="page-footnote"><a href={`${site.github}/projects/tree/main/learning`} target="_blank" rel="noopener noreferrer">学習成果物一覧・共有方法を見る（GitHub）</a></p>
         </div>
       </section>
     </>
