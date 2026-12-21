@@ -87,6 +87,7 @@ export default function Home() {
             <StudioMedia image={studioImages.learning} width={1920} height={1080} icon="code" />
           </div>
           <Link href="/about/" className="text-arrow section-link">私たちの考え方 <SiteIcon name="arrow" size={18} /></Link>
+          <p className="page-footnote">学習中の小さなプログラムも共有していきます。<Link href="/showcase/">学習成果物を見る</Link></p>
         </div>
       </section>
 
