@@ -103,7 +103,7 @@ export default function ActivitySchedule({ scheduleImages }: { scheduleImages: r
                               {entry.startTime && (
                                 <span className="calendar-time">
                                   <span>{entry.startTime}{!entry.endTime && "〜"}</span>
-                                  {entry.endTime && <span>–{entry.endTime}</span>}
+                                  {entry.endTime && <span>{entry.endTime}</span>}
                                 </span>
                               )}
                               {entry.status === "cancelled" && <strong>中止</strong>}
@@ -116,7 +116,7 @@ export default function ActivitySchedule({ scheduleImages }: { scheduleImages: r
                 ))}
               </tbody>
             </table>
-            <div id="schedule-detail" className={selected ? "schedule-detail has-entry" : "schedule-detail"} ref={details} tabIndex={-1} aria-labelledby={selected ? "schedule-detail-title" : undefined} role="region">
+            <div id="schedule-detail" className={selected ? "schedule-detail has-entry" : "schedule-detail"} ref={details} tabIndex={-1} aria-labelledby={selected ? "schedule-detail-title" : undefined} role={selected ? "region" : undefined}>
               {selected ? (
                 <>
                   <h3 id="schedule-detail-title">{selected.title}</h3>

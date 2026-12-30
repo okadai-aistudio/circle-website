@@ -7,6 +7,7 @@ export type SiteEvent = {
   status: "recruiting" | "closed" | "cancelled";
   organizer: string;
   venue: string;
+  eligibility: string;
   description: string;
   participation: string;
   image: { src: string; alt: string; width: number; height: number };
@@ -24,6 +25,7 @@ export const events: readonly SiteEvent[] = [
     status: "recruiting",
     organizer: "大阪大学のAI学生団体 Windrix",
     venue: "大阪。成果発表（Demo Day）の会場として大阪大学豊中キャンパスが案内されています。各日の会場は公式情報をご確認ください。",
+    eligibility: "大学生・大学院生（修士・博士）。最新の参加資格はイベント公式ページをご確認ください。",
     description: "大阪大学のAI学生団体 Windrix から招待を受け、岡大AIStudioから一緒に参加する仲間を募るイベントです。",
     participation: "岡大AIStudioの公式X・InstagramのDMで参加希望をお知らせください。",
     image: {

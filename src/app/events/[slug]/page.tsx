@@ -60,6 +60,7 @@ export default async function EventDetail({ params }: Props) {
             <dt>日程</dt><dd>{dateRangeLabel(event.start, event.end)}</dd>
             <dt>主催</dt><dd>{event.organizer}</dd>
             <dt>場所</dt><dd>{event.venue}</dd>
+            <dt>参加資格</dt><dd>{event.eligibility}</dd>
           </dl>
         </div>
       </section>

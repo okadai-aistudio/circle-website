@@ -215,6 +215,7 @@ svg { flex: none; vertical-align: middle; }
 .calendar-entry:focus-visible { outline-offset: 1px; }
 .calendar-time { font-size: .75rem; font-weight: 500; font-variant-numeric: tabular-nums; }
 .calendar-time span { display: inline-block; }
+.calendar-time span + span::before { content: "–"; }
 .schedule-note, .activity-row p { color: var(--muted); }
 .schedule-note { margin-block: 8px 12px; }
 .schedule-note a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
@@ -339,6 +340,8 @@ svg { flex: none; vertical-align: middle; }
   .schedule-calendar td { padding: 2px; }
   .calendar-entry { padding: 2px 1px; font-size: .6875rem; }
   .calendar-time { font-size: .625rem; }
+  .calendar-time span { display: block; }
+  .calendar-time span + span::before { content: none; }
 }
 
 @media (max-width: 365px) {
