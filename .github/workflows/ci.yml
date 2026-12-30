@@ -29,6 +29,8 @@ jobs:
           test -s out/404.html
           test -s out/about/index.html
           test -s out/activities/index.html
+          test -s out/events/index.html
+          test -s out/events/windrix-ai-hackathon-2027/index.html
           test -s out/projects/index.html
           test -s out/projects/new/index.html
           test -s out/showcase/index.html
@@ -37,12 +39,15 @@ jobs:
           test -s out/robots.txt
           test -s out/mascot.webp
           test -s out/mascot-hero.webp
+          test -s out/studio/okadai-ai-studio-banner.png
+          test -s out/events/windrix-ai-hackathon-2027.png
           test -s out/favicon.ico
           test -s out/apple-icon.png
           test -s out/og-image.jpg
           test -d out/_next/static
-          for page in about activities showcase join; do
+          for page in about activities events showcase join; do
             test -s "out/$page/__next.$page.__PAGE__.txt"
           done
           test -s 'out/projects/__next.projects.$oc$slug.__PAGE__.txt'
           test -s out/projects/new/__next.projects.new.__PAGE__.txt
+          grep -Fq 'https://okadai-aistudio.com/events/windrix-ai-hackathon-2027/' out/sitemap.xml

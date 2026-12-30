@@ -25,6 +25,7 @@ export default function SiteFooter() {
         <nav className="footer-links" aria-label="サイト案内">
           <Link href="/about/">私たちについて</Link>
           <Link href={scheduleHref}>月間活動予定</Link>
+          <Link href="/events/">イベント</Link>
           <Link href="/projects/">プロジェクト</Link>
           <Link href="/showcase/">制作物</Link>
           <Link href="/join/">参加案内</Link>

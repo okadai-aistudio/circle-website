@@ -9,7 +9,7 @@
 
 **公開済みの現状と今後の引き継ぎ： [docs/SITE_STATUS.md](docs/SITE_STATUS.md)**（2026-11-22更新）
 
-月間活動予定は画像ファイルだけで更新できます。担当者向けの手順と直接 push の条件は [掲載内容の更新](docs/CONTENT_UPDATES.md) を参照してください。
+月間活動予定とイベントは、コード上のデータを作業ブランチで更新し、PRでレビューします。担当者向けの手順は [掲載内容の更新](docs/CONTENT_UPDATES.md) を参照してください。
 
 ## 公開先
 - 本番URL： https://okadai-aistudio.com/
@@ -41,7 +41,7 @@ npm run build
 
 GitHub Actions の `CI` は PR と `main` への push で、`npm ci`、型チェック、ビルド、静的出力の存在確認を実行します。
 
-`npm run build` は活動予定画像のファイル名・年月の重複・形式・読み込みを検証し、`out/schedules/` への出力を確認します。GitHub Actions と Cloudflare Workers Builds が同じビルドコマンドを使います。
+`npm run build` は活動予定データの日付・ID・イベントとの対応を検証します。過去の予定表画像はファイル名・年月・形式・読み込みを検証し、`out/schedules/` への出力を照合します。GitHub Actions と Cloudflare Workers Builds が同じビルドコマンドを使います。
 
 ## Cloudflare Workers + Static Assets
 
@@ -72,7 +72,7 @@ Workers Free では静的アセットへのリクエストは無料です。Work
 - **一般公開済み**。サイトはトップ、紹介、活動、プロジェクト、制作物、参加案内（プロジェクト詳細・立ち上げ案内を含む）。発起人がPC・スマートフォンで表示確認済み（本人報告）。
 - 公式SNSは [X](https://x.com/okadaiaistudio) と [Instagram](https://www.instagram.com/okadai_ai_studio/) です。活動場所や日時の変更・中止は公式Xで案内します。活動開催中は施設の利用条件・定員に従って事前連絡なしで参加でき、学生からの質問・相談にはSNSのDMを利用できます。
 - Gmail `okadai.ai.dev@gmail.com` は大学関係者・企業・外部団体などとの対外連絡先。サイトには文字で表示し、メールボタンは設置しない。
-- 高画質ヒーロー画像：`public/mascot-hero.webp`（1200×1200px）。ヘッダーアイコンは従来の `public/mascot.webp` を使用。
+- ホームのバナー画像は `public/studio/okadai-ai-studio-banner.png`（1672×941px）です。ヘッダーアイコンには `public/mascot.webp` を使用します。
 - 基本SEO設定（タイトル・説明・robots・サイトマップ・canonical）あり。Google Search Consoleと検索インデックス登録状況は**未確認**。導入を急がず、まずSNSプロフィールへの公式URL掲載を優先する方針。
 - 詳細なマージ履歴、CI・確認状況、未完了事項は [公開状況・引き継ぎ](docs/SITE_STATUS.md) を参照。
 

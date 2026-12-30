@@ -14,9 +14,7 @@ export const site = {
 export const scheduleHref = "/activities/#schedule";
 
 export const activityLocation = {
-  venues: [
-    { day: "平日", place: "大学会館インデント" },
-    { day: "土日・休日", place: "中央図書館本館1階ラーニングコモンズ" },
-  ],
+  main: "中央図書館本館1階ラーニングコモンズ",
+  fallback: "図書館が開いていない場合に限り、大学会館インデントを利用可能な範囲で代替候補とします。",
   dropIn: "活動開催中は、施設の利用条件・定員の範囲内で事前連絡なしに参加できます。",
 };
