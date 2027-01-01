@@ -1,52 +1,31 @@
 import Link from "next/link";
-import ActivityVenue from "@/components/activity-venue";
 import PageHeading from "@/components/page-heading";
 import ParticipationFaq from "@/components/participation-faq";
-import { activityLocation, scheduleHref, site } from "@/data/site";
+import { activityLocation, firstVisitSurveyUrl, scheduleHref, site } from "@/data/site";
 import { pageMetadata } from "@/lib/page-metadata";
 
 export const metadata = pageMetadata(
   "/join/",
-  "岡大AIStudioへの参加方法、初めて参加する方向けの案内、よくある質問を掲載しています。岡山大学の学生は文理や経験を問わず活動を見学できます。",
+  "岡大AIStudioへの参加手順、任意の初参加アンケート、よくある質問。岡山大学の学生は文理や経験を問わず活動を見学できます。",
   "参加案内",
 );
 
 export default function Join() {
   return (
     <>
-      <PageHeading title="参加案内" description="思い立ったら、気軽に参加しよう。" />
-      <section className="content-section">
-        <div className="container split-layout">
-          <div><h2>飛び込み参加、大歓迎。</h2></div>
-          <div className="prose">
-            <p>岡山大学の学生なら、文理・学部・学年・経験を問わず参加できます。初めての方も、作りたいものがまだ決まっていない方も歓迎です。</p>
-            <p>{activityLocation.dropIn} 途中参加・途中退出ができ、都合の合う回だけ参加できます。</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="content-section tinted">
-        <div className="container split-layout">
-          <div><h2>プロジェクトから参加する</h2></div>
-          <div className="prose">
-            <p>興味のあるプロジェクトを見つけたら、SNSのDMや活動時間中に相談できます。見学・相談時にGitHubは不要です。</p>
-            <div className="action-group">
-              <Link href="/projects/" className="primary-link">プロジェクト一覧</Link>
-              <Link href="/projects/new/" className="secondary-link">立ち上げ案内</Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHeading title="参加案内" description="岡山大学の学生なら、文理・学部・学年・経験を問わず参加できます。" />
 
       <section className="content-section" id="how-to-join">
         <div className="container split-layout">
           <div><h2>参加までの流れ</h2></div>
-          <ol className="join-steps">
-            <li><Link href={scheduleHref}>月間活動予定を開く</Link></li>
-            <li>参加したい回の日時と基本の活動場所を確認する</li>
-            <li><a href={site.x} target="_blank" rel="noopener noreferrer">公式Xで場所・日時の変更や中止を確認する <span aria-hidden="true">↗</span></a></li>
-            <li>開催時間中に会場へ直接行く。詳しい居場所は必要に応じて公式SNSのDMなどで確認する</li>
-          </ol>
+          <div className="prose">
+            <ol className="join-steps">
+              <li><Link href={scheduleHref}>月間活動予定</Link>で日時を確認する。基本の会場は<Link href="/activities/#venue">{activityLocation.main}</Link>です。</li>
+              <li><a href={site.x} target="_blank" rel="noopener noreferrer">公式Xで場所・日時の変更や中止を確認する <span aria-hidden="true">↗</span></a></li>
+              <li>開催時間中に会場へ直接行く。詳しい居場所は<Link href="#questions">公式SNSのDM</Link>で確認できます。</li>
+            </ol>
+            <p>{activityLocation.dropIn} 途中参加・途中退出も可能です。</p>
+          </div>
         </div>
       </section>
 
@@ -54,16 +33,24 @@ export default function Join() {
         <div className="container split-layout">
           <h2>初めて参加する方へ</h2>
           <div className="prose">
-            <p>見学や相談から気軽に始められます。作りたいものがまだ決まっていない方も歓迎です。</p>
-            <p>当日は気になる分野や、試してみたいことがあればお聞かせください。</p>
+            <p>作りたいものがまだ決まっていない方も歓迎です。見学や相談から始められます。</p>
+            <p>初参加アンケートでは、興味や経験を伺い、当日の案内の参考にします。所要時間は約3分で、回答は任意です。参加の選考には使いません。回答しなくても見学・相談できます。</p>
+            <div className="action-group">
+              <a href={firstVisitSurveyUrl} className="primary-link" target="_blank" rel="noopener noreferrer">
+                初参加アンケートに回答する <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
       <section className="content-section tinted">
         <div className="container split-layout">
-          <div><h2>基本の活動場所</h2></div>
-          <ActivityVenue />
+          <h2>プロジェクトから参加する</h2>
+          <div className="prose">
+            <p>興味のある企画があれば、募集内容を確認してご相談ください。見学・相談時にGitHubは不要です。</p>
+            <Link href="/projects/" className="text-arrow">プロジェクトの募集を見る →</Link>
+          </div>
         </div>
       </section>
 
@@ -78,7 +65,7 @@ export default function Join() {
         <div className="container split-layout">
           <div><h2>学生の方からの質問・相談</h2></div>
           <div className="prose">
-            <p>聞きたいことがあるときは、公式X・InstagramのDM（ダイレクトメッセージ）をご利用ください。</p>
+            <p>参加前の質問や当日の居場所は、公式X・InstagramのDMでお問い合わせください。</p>
             <div className="join-socials">
               <a href={site.x} target="_blank" rel="noopener noreferrer">Xで質問・相談する <span aria-hidden="true">↗</span></a>
               <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagramで質問・相談する <span aria-hidden="true">↗</span></a>

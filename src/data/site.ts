@@ -12,6 +12,7 @@ export const site = {
 };
 
 export const scheduleHref = "/activities/#schedule";
+export const firstVisitSurveyUrl = "https://docs.google.com/forms/d/e/1FAIpQLSeQJhdYEcAvJJXEVv68kJW7JYnsXNl1TF0dqo7p25uzAJtIqg/viewform?usp=dialog";
 
 export const activityLocation = {
   main: "中央図書館本館1階ラーニングコモンズ",

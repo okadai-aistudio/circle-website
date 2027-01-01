@@ -56,8 +56,6 @@ export default async function EventDetail({ params }: Props) {
         <div className="container split-layout">
           <h2>イベント概要</h2>
           <dl className="organization-details">
-            <dt>名称</dt><dd>{event.title}</dd>
-            <dt>日程</dt><dd>{dateRangeLabel(event.start, event.end)}</dd>
             <dt>主催</dt><dd>{event.organizer}</dd>
             <dt>場所</dt><dd>{event.venue}</dd>
             <dt>参加資格</dt><dd>{event.eligibility}</dd>
@@ -69,7 +67,6 @@ export default async function EventDetail({ params }: Props) {
         <div className="container split-layout">
           <h2>公式情報</h2>
           <div className="prose">
-            <p>参加資格・会場・当日の進行などは、主催者の最新の案内をご確認ください。</p>
             <div className="action-group">
               <a href={event.officialPage} className="text-arrow" target="_blank" rel="noopener noreferrer">イベント公式ページ <span aria-hidden="true">↗</span></a>
               <a href={event.organizerPage} className="text-arrow" target="_blank" rel="noopener noreferrer">Windrix公式サイト <span aria-hidden="true">↗</span></a>
