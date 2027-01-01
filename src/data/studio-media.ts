@@ -3,8 +3,8 @@ type StudioImage = { src: string; alt: string; width: number; height: number };
 // Add the approved WebP in public/studio/ and its URL, alt text, and dimensions here.
 export const studioImages: Partial<Record<"hero" | "web" | "ai" | "games" | "making" | "learning", StudioImage>> = {
   hero: {
-    src: "/studio/hero.webp",
-    alt: "岡大AIStudioのロゴと、キャンパスを背景にノートPCで開発する公式キャラクター",
+    src: "/studio/okadai-ai-studio-banner.webp",
+    alt: "水色の背景に、青と黄色の七本の光線のロゴと岡大AIStudioの文字",
     width: 1672,
     height: 941,
   },

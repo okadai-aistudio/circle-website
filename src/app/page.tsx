@@ -1,9 +1,11 @@
 import Link from "next/link";
+import EventCard from "@/components/event-card";
 import ProjectCard from "@/components/project-card";
 import ShowcaseCard from "@/components/showcase-card";
 import SiteIcon, { type SiteIconName } from "@/components/site-icon";
 import StudioMedia from "@/components/studio-media";
 import { recruitingProjects } from "@/data/projects";
+import { events } from "@/data/events";
 import { showcase } from "@/data/showcase";
 import { activityLocation, scheduleHref, site } from "@/data/site";
 import { studioImages } from "@/data/studio-media";
@@ -47,7 +49,7 @@ export default function Home() {
             </div>
           </div>
           <div className="hero-media tone-blue">
-            <StudioMedia image={studioImages.hero} width={1920} height={1080} icon="idea" eager />
+            <StudioMedia image={studioImages.hero} width={1672} height={941} icon="idea" eager />
           </div>
         </div>
       </section>
@@ -59,6 +61,16 @@ export default function Home() {
           <SiteIcon name="arrow" size={20} />
         </Link>
       </div>
+
+      <section className="content-section">
+        <div className="container">
+          <div className="section-top"><h2>イベント</h2></div>
+          <ul className="event-grid" role="list">
+            {events.map((event) => <li key={event.slug}><EventCard event={event} /></li>)}
+          </ul>
+          <Link href="/events/" className="text-arrow section-link">イベント一覧を見る <SiteIcon name="arrow" size={18} /></Link>
+        </div>
+      </section>
 
       <section className="content-section">
         <div className="container">
@@ -141,7 +153,8 @@ export default function Home() {
           <span className="join-icon"><SiteIcon name="door" size={35} /></span>
           <h2>最初の一歩は、気軽に。</h2>
           <p>初心者歓迎。{activityLocation.dropIn}</p>
-          <p>当日の居場所は公式SNSのDMへ。混雑などによる場所の変更は<a href={site.x} target="_blank" rel="noopener noreferrer">公式X</a>でお知らせします。</p>
+          <p>基本の活動場所は、全曜日とも{activityLocation.main}です。<Link href="/activities/#venue">活動場所の案内を見る</Link></p>
+          <p>当日の居場所は公式X・InstagramのDMへ。場所や日時の変更・中止は<a href={site.x} target="_blank" rel="noopener noreferrer">公式X</a>でお知らせします。</p>
           <div className="action-group">
             <Link href={scheduleHref} className="primary-link">活動予定を見る <SiteIcon name="arrow" size={18} /></Link>
             <Link href="/join/" className="text-arrow">参加案内を見る <SiteIcon name="arrow" size={18} /></Link>

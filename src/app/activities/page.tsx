@@ -1,9 +1,13 @@
 import Link from "next/link";
 import ActivitySchedule from "@/components/activity-schedule";
+import ActivityVenue from "@/components/activity-venue";
+import EventCard from "@/components/event-card";
 import PageHeading from "@/components/page-heading";
+import { events } from "@/data/events";
 import { activityLocation } from "@/data/site";
 import { pageMetadata } from "@/lib/page-metadata";
 import { loadScheduleImages } from "@/lib/schedule-images.mjs";
+import { validateSchedules } from "@/lib/validate-schedules";
 
 export const dynamic = "force-static";
 
@@ -37,12 +41,34 @@ const activities = [
 ];
 
 export default async function Activities() {
+  validateSchedules();
   const scheduleImages = await loadScheduleImages();
 
   return (
     <>
       <PageHeading title="活動内容" description="作りたいものから、始めよう。" />
       <ActivitySchedule scheduleImages={scheduleImages} />
+
+      <section className="content-section tinted" id="venue">
+        <div className="container split-layout">
+          <h2>活動場所・参加案内</h2>
+          <div className="prose">
+            <ActivityVenue />
+            <p>{activityLocation.dropIn}</p>
+            <Link href="/join/" className="text-arrow">参加案内を見る →</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="content-section">
+        <div className="container">
+          <div className="section-top"><h2>イベント</h2></div>
+          <ul className="event-grid" role="list">
+            {events.map((event) => <li key={event.slug}><EventCard event={event} /></li>)}
+          </ul>
+          <Link href="/events/" className="text-arrow section-link">イベント一覧を見る →</Link>
+        </div>
+      </section>
 
       <section className="content-section tinted" id="development">
         <div className="container split-layout">
@@ -68,15 +94,6 @@ export default async function Activities() {
         </div>
       </section>
 
-      <section className="highlight-section">
-        <div className="container highlight-inner">
-          <div>
-            <h2>開催中は飛び込み参加できます</h2>
-            <p>{activityLocation.dropIn}</p>
-          </div>
-          <Link href="/join/" className="secondary-link">参加案内を見る <span aria-hidden="true">→</span></Link>
-        </div>
-      </section>
     </>
   );
 }
