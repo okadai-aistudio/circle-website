@@ -167,8 +167,8 @@ svg { flex: none; vertical-align: middle; }
 .chapter-list h3 { color: var(--blue); font-size: 1rem; }
 .chapter-topics { font-weight: 600; }
 .chapter-goal { color: var(--muted); }
-.about-story { display: grid; grid-template-columns: minmax(0, 46em) auto; justify-content: start; align-items: center; gap: 24px 48px; }
-.about-story img { display: block; width: clamp(112px, 15vw, 184px); height: auto; }
+.about-story { padding-block: clamp(32px, 5vw, 64px); }
+.about-story p { max-width: 46em; }
 .three-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 22px; }
 .values-grid { padding: 0; list-style: none; }
 .value-card, .recruit-card, .media-card { border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
@@ -352,7 +352,6 @@ svg { flex: none; vertical-align: middle; }
   .page-heading { padding-block: 34px; }
   .split-layout, .three-grid, .activity-row, .footer-layout { grid-template-columns: minmax(0, 1fr); }
   .split-layout, .activity-row { gap: 10px; }
-  .about-story { grid-template-columns: minmax(0, 1fr); }
   .highlight-inner, .contact-layout { display: grid; gap: 12px; }
   .schedule-section { padding-top: 30px; }
   .schedule-calendar td { padding: 2px; }

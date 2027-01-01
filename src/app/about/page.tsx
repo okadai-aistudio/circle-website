@@ -24,13 +24,10 @@ export default function About() {
     <>
       <PageHeading title="私たちについて" description="岡大AIStudioの設立背景と活動理念。" />
 
-      <section className="content-section">
-        <div className="container about-story">
-          <div className="prose">
-            <h2>設立の背景</h2>
-            <p>岡大AIStudioは、岡山大学の学生有志が設立した非公認のAI開発サークルです。普段から仲間と出会い、意見を交わし、一緒に作れる場所を目指して立ち上げました。</p>
-          </div>
-          <img src="/brand/about-logo.webp" width="480" height="480" alt="青と黄色の七本の光線を描いた岡大AIStudioのロゴ" />
+      <section className="content-section about-story">
+        <div className="container prose">
+          <h2>設立の背景</h2>
+          <p>岡大AIStudioは、岡山大学の学生有志が設立した非公認のAI開発サークルです。普段から仲間と出会い、意見を交わし、一緒に作れる場所を目指して立ち上げました。</p>
         </div>
       </section>
 

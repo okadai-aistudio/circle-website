@@ -40,7 +40,6 @@ jobs:
           test -s out/sitemap.xml
           test -s out/robots.txt
           test -s out/brand/logo-96.png
-          test -s out/brand/about-logo.webp
           test -s out/studio/okadai-ai-studio-banner.webp
           test -s out/events/windrix-ai-hackathon-2027.png
           test -s out/favicon.ico
