@@ -22,19 +22,12 @@ const values = [
 export default function About() {
   return (
     <>
-      <PageHeading title="私たちについて" description={site.motto} />
+      <PageHeading title="私たちについて" description="岡大AIStudioの設立背景と活動理念。" />
 
-      <section className="content-section">
-        <div className="container split-layout">
-          <div className="about-story">
-            <h2>日常の中で、仲間とつくる場所。</h2>
-            <img src="/mascot-hero.webp" width="1200" height="1200" alt="岡大AIStudioの公式キャラクター" />
-          </div>
-          <div className="prose">
-            <p>岡大AIStudioは、2026年11月に岡山大学の学生有志が設立した非公認のAI開発サークルです。普段から仲間と出会い、意見を交換し、一緒に作れる場所を目指して立ち上げました。</p>
-            <p>1人からプロジェクトを立ち上げ、開発・企画・広報・運営などの仲間を募集できます。個人開発も自由です。</p>
-            <Link href="/projects/" className="text-arrow">プロジェクトを見る →</Link>
-          </div>
+      <section className="content-section about-story">
+        <div className="container prose">
+          <h2>設立の背景</h2>
+          <p>岡大AIStudioは、岡山大学の学生有志が設立した非公認のAI開発サークルです。普段から仲間と出会い、意見を交わし、一緒に作れる場所を目指して立ち上げました。</p>
         </div>
       </section>
 
@@ -50,12 +43,11 @@ export default function About() {
       <section className="content-section">
         <div className="container split-layout">
           <div>
-            <h2>まず、作ってみる。</h2>
+            <h2>実践を通じた学び</h2>
           </div>
           <div className="prose">
-            <p>岡大AIStudioでは、実践を通じた学びを大切にしています。経験や知識がなくても、AIを活用しながら、自分が作りたいものの開発に挑戦できます。</p>
-            <p>実際に開発する中で疑問や課題に出会い、その解決に必要な知識や技術を身につけていきます。勉強会や仲間との情報交換も、そうした開発を支えるための活動です。</p>
-            <p>学ぶことから始めても、いきなり開発から始めても構いません。自分の興味や好奇心を出発点に、自由に挑戦することを大切にしています。</p>
+            <p>関心のあるものを作ったり、基礎から学んだりしながら、自分の疑問を自分で確かめることを大切にしています。勉強会や情報交換は、制作中の課題を仲間と考える機会です。</p>
+            <Link href="/learning/" className="text-arrow">学び方を見る →</Link>
           </div>
         </div>
       </section>
@@ -96,7 +88,7 @@ export default function About() {
             <h2>これからの活動</h2>
           </div>
           <div className="prose">
-            <p>自由開発と交流を土台に、勉強会や成果発表、共同開発の機会を充実させていきます。将来的にはハッカソン、他大学・企業・地域との交流、希望者への起業支援にも取り組むことを目指します。</p>
+            <p>勉強会や成果発表、共同開発の機会を広げていきます。ハッカソンへの参加や他大学・企業・地域との交流、希望者への起業支援にも取り組むことを目指します。</p>
             <Link href="/activities/" className="text-arrow">活動内容と月間予定を見る <span aria-hidden="true">→</span></Link>
           </div>
         </div>

@@ -1,4 +1,4 @@
-import registryProjects from "./.projects.generated.json";
+import registry from "./.projects.generated.json";
 import images from "./project-images.json";
 
 export type Project = {
@@ -19,10 +19,12 @@ export type Project = {
 
 const projectImages: Readonly<Partial<Record<string, NonNullable<Project["image"]>>>> = images;
 
-export const projects: readonly Project[] = (registryProjects as Omit<Project, "image">[]).map((project) => ({
+export const projects: readonly Project[] = (registry.projects as Omit<Project, "image">[]).map((project) => ({
   ...project,
   image: projectImages[project.slug],
 }));
+
+export const retiredProjectSlugs: readonly string[] = registry.retired;
 
 export function projectHref(slug: string) {
   return `/projects/${slug}/`;

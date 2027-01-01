@@ -27,11 +27,13 @@ export default function SiteFooter() {
           <Link href={scheduleHref}>月間活動予定</Link>
           <Link href="/events/">イベント</Link>
           <Link href="/projects/">プロジェクト</Link>
+          <Link href="/learning/">学習</Link>
           <Link href="/showcase/">制作物</Link>
           <Link href="/join/">参加案内</Link>
         </nav>
         <div className="footer-contact">
-          <p>当日の居場所や学生の方からの質問・相談は、公式X・InstagramのDMへ。場所・日時の変更や中止は<a href={site.x} target="_blank" rel="noopener noreferrer">公式X</a>でお知らせします。</p>
+          <p><Link href="/join/#questions">学生の方の質問・当日の連絡先</Link></p>
+          <p>場所・日時の変更や中止は<a href={site.x} target="_blank" rel="noopener noreferrer">公式X</a>でお知らせします。</p>
           <p>大学関係者・企業・外部団体の方からのご連絡</p>
           <p className="footer-email">{site.externalContact}</p>
         </div>

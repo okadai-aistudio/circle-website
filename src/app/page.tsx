@@ -1,5 +1,6 @@
 import Link from "next/link";
 import EventCard from "@/components/event-card";
+import ParticipationFaq from "@/components/participation-faq";
 import ProjectCard from "@/components/project-card";
 import ShowcaseCard from "@/components/showcase-card";
 import SiteIcon, { type SiteIconName } from "@/components/site-icon";
@@ -7,7 +8,7 @@ import StudioMedia from "@/components/studio-media";
 import { recruitingProjects } from "@/data/projects";
 import { events } from "@/data/events";
 import { showcase } from "@/data/showcase";
-import { activityLocation, scheduleHref, site } from "@/data/site";
+import { scheduleHref } from "@/data/site";
 import { studioImages } from "@/data/studio-media";
 import { pageMetadata } from "@/lib/page-metadata";
 
@@ -40,8 +41,7 @@ export default function Home() {
           <div className="hero-copy">
             <p className="hero-kicker">岡山大学の学生によるAI開発コミュニティ</p>
             <h1><span>誰もが、</span><span>自由に創造できる。</span></h1>
-            <p className="hero-tagline">{site.tagline}</p>
-            <p>文理や経験を問わず、AIやものづくりに興味を持つ学生が集まり、個人でも仲間とでも、自由に作って共有する場所を目指しています。</p>
+            <p>岡大AIStudioは、文理や経験を問わず、AIやものづくりに興味のある学生が自由に制作できる非公認サークルです。</p>
             <div className="action-group">
               <Link href={scheduleHref} className="primary-link">活動予定を見る <SiteIcon name="arrow" size={18} /></Link>
               <Link href="/join/" className="secondary-link">参加案内</Link>
@@ -53,14 +53,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      <div className="container">
-        <Link href={scheduleHref} className="schedule-banner tone-blue">
-          <span className="icon-tile"><SiteIcon name="calendar" size={28} /></span>
-          <span><strong>活動予定をチェック</strong><span>開催日時と基本の活動場所を確認できます。</span></span>
-          <SiteIcon name="arrow" size={20} />
-        </Link>
-      </div>
 
       <section className="content-section">
         <div className="container">
@@ -92,20 +84,19 @@ export default function Home() {
       <section className="content-section tinted">
         <div className="container">
           <div className="section-top">
-            <h2>まず、作ってみる。</h2>
-            <p>作りたいものから始めて、試すうちに出会った疑問を仲間と考える。AIも活用しながら、必要な知識や技術を身につけていきます。</p>
+            <h2>制作を通じて学ぶ</h2>
+            <p>作りたいものを試しながら、必要な知識や技術を身につけます。</p>
           </div>
           <div className="learning-media tone-green">
             <StudioMedia image={studioImages.learning} width={1920} height={1080} icon="code" />
           </div>
-          <Link href="/about/" className="text-arrow section-link">私たちの考え方 <SiteIcon name="arrow" size={18} /></Link>
-          <p className="page-footnote">学習中の小さなプログラムも共有していきます。<Link href="/showcase/">学習成果物を見る</Link></p>
+          <Link href="/learning/" className="text-arrow section-link">学習の進め方を見る <SiteIcon name="arrow" size={18} /></Link>
         </div>
       </section>
 
       <section className="content-section">
         <div className="container">
-          <div className="section-top"><h2>学ぶ。つくる。つながる。</h2></div>
+          <div className="section-top"><h2>ふだんの活動</h2></div>
           <ul className="home-activities" role="list">
             {activities.map((activity) => (
               <li key={activity.id}>
@@ -124,14 +115,12 @@ export default function Home() {
         <div className="container">
           <div className="section-top">
             <h2>募集中のプロジェクト</h2>
-            <p>興味のある活動に加わったり、自分のアイデアで仲間を募ったりできます。</p>
           </div>
           {recruitingProjects.length > 0 ? (
             <div className="recruit-grid project-grid">{recruitingProjects.slice(0, 3).map((project) => <ProjectCard project={project} key={project.slug} />)}</div>
           ) : <p className="recruit-card">現在、掲載する募集情報を準備しています。</p>}
           <div className="action-group section-link">
             <Link href="/projects/" className="primary-link">プロジェクト一覧 <SiteIcon name="arrow" size={18} /></Link>
-            <Link href="/projects/new/" className="secondary-link">立ち上げ案内</Link>
           </div>
         </div>
       </section>
@@ -148,19 +137,16 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="content-section home-join">
-        <div className="container">
-          <span className="join-icon"><SiteIcon name="door" size={35} /></span>
-          <h2>最初の一歩は、気軽に。</h2>
-          <p>初心者歓迎。{activityLocation.dropIn}</p>
-          <p>基本の活動場所は、全曜日とも{activityLocation.main}です。<Link href="/activities/#venue">活動場所の案内を見る</Link></p>
-          <p>当日の居場所は公式X・InstagramのDMへ。場所や日時の変更・中止は<a href={site.x} target="_blank" rel="noopener noreferrer">公式X</a>でお知らせします。</p>
-          <div className="action-group">
-            <Link href={scheduleHref} className="primary-link">活動予定を見る <SiteIcon name="arrow" size={18} /></Link>
-            <Link href="/join/" className="text-arrow">参加案内を見る <SiteIcon name="arrow" size={18} /></Link>
+      <section className="content-section" aria-labelledby="home-faq-title">
+        <div className="container split-layout">
+          <div>
+            <h2 id="home-faq-title">よくある質問</h2>
+            <Link href="/join/#faq" className="text-arrow">参加案内のQ&Aをすべて見る →</Link>
           </div>
+          <ParticipationFaq preview />
         </div>
       </section>
+
     </>
   );
 }
