@@ -72,7 +72,7 @@ Workers Free では静的アセットへのリクエストは無料です。Work
 - **一般公開済み**。サイトはトップ、紹介、活動、プロジェクト、制作物、参加案内（プロジェクト詳細・立ち上げ案内を含む）。発起人がPC・スマートフォンで表示確認済み（本人報告）。
 - 公式SNSは [X](https://x.com/okadaiaistudio) と [Instagram](https://www.instagram.com/okadai_ai_studio/) です。活動場所や日時の変更・中止は公式Xで案内します。活動開催中は施設の利用条件・定員に従って事前連絡なしで参加でき、学生からの質問・相談にはSNSのDMを利用できます。
 - Gmail `okadai.ai.dev@gmail.com` は大学関係者・企業・外部団体などとの対外連絡先。サイトには文字で表示し、メールボタンは設置しない。
-- ホームのバナー画像は `public/studio/okadai-ai-studio-banner.png`（1672×941px）です。ヘッダーアイコンには `public/mascot.webp` を使用します。
+- ホームのバナーは `public/studio/okadai-ai-studio-banner.webp`（1672×941px）です。ヘッダーには `public/brand/logo-96.png`、ブラウザと端末のアイコンには `src/app/favicon.ico`、`src/app/icon.png`、`src/app/apple-icon.png` を使用します。SNSの共有画像は `public/og-image.jpg`（1200×630px）です。
 - 基本SEO設定（タイトル・説明・robots・サイトマップ・canonical）あり。Google Search Consoleと検索インデックス登録状況は**未確認**。導入を急がず、まずSNSプロフィールへの公式URL掲載を優先する方針。
 - 詳細なマージ履歴、CI・確認状況、未完了事項は [公開状況・引き継ぎ](docs/SITE_STATUS.md) を参照。
 

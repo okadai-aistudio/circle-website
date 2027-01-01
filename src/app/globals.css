@@ -42,7 +42,6 @@ svg { flex: none; vertical-align: middle; }
 .header-content { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .logo, .footer-logo { font-size: 21px; font-weight: 800; letter-spacing: -.05em; }
 .logo { min-height: 44px; display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; }
-.logo img { border-radius: 50%; background: var(--light-yellow); }
 .logo-blue { color: var(--blue); }
 .main-nav { display: flex; align-items: center; gap: clamp(10px, 1.9vw, 28px); }
 .main-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 700; white-space: nowrap; }
@@ -94,7 +93,7 @@ svg { flex: none; vertical-align: middle; }
 .studio-placeholder { display: grid; place-items: center; }
 .studio-placeholder svg { width: clamp(39px, 10vw, 76px); height: auto; }
 .hero-media, .learning-media { overflow: hidden; border-radius: var(--radius); }
-.hero-media { --media-bg: #d8eafd; border-radius: 0; }
+.hero-media { --media-bg: #daf0fd; border-radius: 0; }
 .hero-media .studio-placeholder svg, .learning-media .studio-placeholder svg {
   width: clamp(58px, 12vw, 120px);
   padding: 15px;

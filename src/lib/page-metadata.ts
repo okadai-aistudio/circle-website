@@ -5,7 +5,7 @@ const socialImage = {
   url: "/og-image.jpg",
   width: 1200,
   height: 630,
-  alt: "青と黄色の回路模様の帽子をかぶった岡大AIStudioの公式キャラクター",
+  alt: "水色の背景に、青と黄色の七本の光線のロゴと岡大AIStudioの文字",
 };
 
 export function pageMetadata(path: string, description: string, title?: string): Metadata {
