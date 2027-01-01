@@ -21,7 +21,7 @@ export type ScheduleEntry = {
 export const scheduleRange = { first: "2026-11", last: "2027-03" };
 
 // Months with a published regular-activity schedule. A published month can have no entries.
-export const publishedMonths: readonly string[] = ["2026-11", "2026-12"];
+export const publishedMonths: readonly string[] = ["2026-11", "2026-12", "2027-01"];
 
 export const scheduleKindLabels: Record<ScheduleKind, string> = {
   activity: "通常活動",
@@ -87,7 +87,22 @@ const archivedEntries = [
 ];
 
 const regularEntries: readonly ScheduleEntry[] = [
-  // Add newly published regular activities here.
+  {"id":"activity-2027-01-04","title":"自由開発・AI制作","kind":"activity","start":"2027-01-04","startTime":"14:30","endTime":"16:30","venue":"岡山大学 中央図書館本館1階 ラーニングコモンズ","description":"自由開発・AI制作を中心に活動します。勉強会・情報交換への参加は任意です。","participation":"途中参加・途中退出可。当日の詳しい居場所は公式X・InstagramのDMへ。変更・中止は公式Xで案内します。","status":"scheduled"},
+  {"id":"activity-2027-01-06","title":"自由開発・AI制作","kind":"activity","start":"2027-01-06","startTime":"17:30","endTime":"20:00","venue":"岡山大学 中央図書館本館1階 ラーニングコモンズ","description":"自由開発・AI制作を中心に活動します。勉強会・情報交換への参加は任意です。","participation":"途中参加・途中退出可。当日の詳しい居場所は公式X・InstagramのDMへ。変更・中止は公式Xで案内します。","status":"scheduled"},
+  {"id":"activity-2027-01-07","title":"自由開発・勉強会","kind":"study","start":"2027-01-07","startTime":"17:30","endTime":"20:00","venue":"岡山大学 中央図書館本館1階 ラーニングコモンズ","description":"自由開発・AI制作を中心に活動します。勉強会・情報交換への参加は任意です。","participation":"途中参加・途中退出可。当日の詳しい居場所は公式X・InstagramのDMへ。変更・中止は公式Xで案内します。","status":"scheduled"},
+  {"id":"activity-2027-01-13","title":"自由開発・AI制作","kind":"activity","start":"2027-01-13","startTime":"15:00","endTime":"18:00","venue":"岡山大学 中央図書館本館1階 ラーニングコモンズ","description":"自由開発・AI制作を中心に活動します。勉強会・情報交換への参加は任意です。","participation":"途中参加・途中退出可。当日の詳しい居場所は公式X・InstagramのDMへ。変更・中止は公式Xで案内します。","status":"scheduled"},
+  {"id":"activity-2027-01-14","title":"自由開発・勉強会","kind":"study","start":"2027-01-14","startTime":"17:30","endTime":"20:00","venue":"岡山大学 中央図書館本館1階 ラーニングコモンズ","description":"自由開発・AI制作を中心に活動します。勉強会・情報交換への参加は任意です。","participation":"途中参加・途中退出可。当日の詳しい居場所は公式X・InstagramのDMへ。変更・中止は公式Xで案内します。","status":"scheduled"},
+  {"id":"activity-2027-01-15","title":"自由開発・情報交換","kind":"exchange","start":"2027-01-15","startTime":"14:30","endTime":"16:30","venue":"岡山大学 中央図書館本館1階 ラーニングコモンズ","description":"自由開発・AI制作を中心に活動します。勉強会・情報交換への参加は任意です。","participation":"途中参加・途中退出可。当日の詳しい居場所は公式X・InstagramのDMへ。変更・中止は公式Xで案内します。","status":"scheduled"},
+  {"id":"activity-2027-01-18","title":"自由開発・AI制作","kind":"activity","start":"2027-01-18","startTime":"17:30","endTime":"20:00","venue":"岡山大学 中央図書館本館1階 ラーニングコモンズ","description":"自由開発・AI制作を中心に活動します。勉強会・情報交換への参加は任意です。","participation":"途中参加・途中退出可。当日の詳しい居場所は公式X・InstagramのDMへ。変更・中止は公式Xで案内します。","status":"scheduled"},
+  {"id":"activity-2027-01-20","title":"自由開発・AI制作","kind":"activity","start":"2027-01-20","startTime":"17:30","endTime":"20:00","venue":"岡山大学 中央図書館本館1階 ラーニングコモンズ","description":"自由開発・AI制作を中心に活動します。勉強会・情報交換への参加は任意です。","participation":"途中参加・途中退出可。当日の詳しい居場所は公式X・InstagramのDMへ。変更・中止は公式Xで案内します。","status":"scheduled"},
+  {"id":"activity-2027-01-21","title":"自由開発・勉強会","kind":"study","start":"2027-01-21","startTime":"17:30","endTime":"20:00","venue":"岡山大学 中央図書館本館1階 ラーニングコモンズ","description":"自由開発・AI制作を中心に活動します。勉強会・情報交換への参加は任意です。","participation":"途中参加・途中退出可。当日の詳しい居場所は公式X・InstagramのDMへ。変更・中止は公式Xで案内します。","status":"scheduled"},
+  {"id":"activity-2027-01-22","title":"自由開発・情報交換","kind":"exchange","start":"2027-01-22","startTime":"15:00","endTime":"18:00","venue":"岡山大学 中央図書館本館1階 ラーニングコモンズ","description":"自由開発・AI制作を中心に活動します。勉強会・情報交換への参加は任意です。","participation":"途中参加・途中退出可。当日の詳しい居場所は公式X・InstagramのDMへ。変更・中止は公式Xで案内します。","status":"scheduled"},
+  {"id":"activity-2027-01-23","title":"自由開発・AI制作","kind":"activity","start":"2027-01-23","startTime":"14:00","endTime":"17:00","venue":"岡山大学 中央図書館本館1階 ラーニングコモンズ","description":"自由開発・AI制作を中心に活動します。勉強会・情報交換への参加は任意です。","participation":"途中参加・途中退出可。当日の詳しい居場所は公式X・InstagramのDMへ。変更・中止は公式Xで案内します。","status":"scheduled"},
+  {"id":"activity-2027-01-24","title":"自由開発・AI制作","kind":"activity","start":"2027-01-24","startTime":"14:00","endTime":"16:00","venue":"岡山大学 中央図書館本館1階 ラーニングコモンズ","description":"自由開発・AI制作を中心に活動します。勉強会・情報交換への参加は任意です。","participation":"途中参加・途中退出可。当日の詳しい居場所は公式X・InstagramのDMへ。変更・中止は公式Xで案内します。","status":"scheduled"},
+  {"id":"activity-2027-01-25","title":"自由開発・AI制作","kind":"activity","start":"2027-01-25","startTime":"17:30","endTime":"20:00","venue":"岡山大学 中央図書館本館1階 ラーニングコモンズ","description":"自由開発・AI制作を中心に活動します。勉強会・情報交換への参加は任意です。","participation":"途中参加・途中退出可。当日の詳しい居場所は公式X・InstagramのDMへ。変更・中止は公式Xで案内します。","status":"scheduled"},
+  {"id":"activity-2027-01-27","title":"自由開発・AI制作","kind":"activity","start":"2027-01-27","startTime":"17:30","endTime":"20:00","venue":"岡山大学 中央図書館本館1階 ラーニングコモンズ","description":"自由開発・AI制作を中心に活動します。勉強会・情報交換への参加は任意です。","participation":"途中参加・途中退出可。当日の詳しい居場所は公式X・InstagramのDMへ。変更・中止は公式Xで案内します。","status":"scheduled"},
+  {"id":"activity-2027-01-28","title":"自由開発・勉強会","kind":"study","start":"2027-01-28","startTime":"17:30","endTime":"20:00","venue":"岡山大学 中央図書館本館1階 ラーニングコモンズ","description":"自由開発・AI制作を中心に活動します。勉強会・情報交換への参加は任意です。","participation":"途中参加・途中退出可。当日の詳しい居場所は公式X・InstagramのDMへ。変更・中止は公式Xで案内します。","status":"scheduled"},
+  {"id":"activity-2027-01-31","title":"自由開発・AI制作","kind":"activity","start":"2027-01-31","startTime":"14:00","endTime":"17:00","venue":"岡山大学 中央図書館本館1階 ラーニングコモンズ","description":"自由開発・AI制作を中心に活動します。勉強会・情報交換への参加は任意です。","participation":"途中参加・途中退出可。当日の詳しい居場所は公式X・InstagramのDMへ。変更・中止は公式Xで案内します。","status":"scheduled"},
 ];
 
 export const schedules: readonly ScheduleEntry[] = [
