@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import PageHeading from "@/components/page-heading";
 import ProjectContact from "@/components/project-contact";
 import ProjectMedia from "@/components/project-media";
-import { projects, projectHref, recruitingProjects, type Project } from "@/data/projects";
+import { projects, projectHref, recruitingProjects, retiredProjectSlugs, type Project } from "@/data/projects";
 import { pageMetadata } from "@/lib/page-metadata";
 import ProjectList from "../project-list";
 
@@ -12,30 +12,52 @@ export const dynamicParams = false;
 
 export function generateStaticParams() {
   // Always export /projects/, including when no projects are registered.
-  return [{ slug: [] }, ...projects.map(({ slug }) => ({ slug: [slug] }))];
+  const slugs = [...projects.map(({ slug }) => slug), ...retiredProjectSlugs];
+  return [{ slug: [] }, ...slugs.map((slug) => ({ slug: [slug] }))];
 }
 
-async function projectForRoute(params: Props["params"]) {
+async function resolveProjectRoute(params: Props["params"]) {
   const { slug = [] } = await params;
-  if (slug.length === 0) return;
+  if (slug.length === 0) return { type: "list" } as const;
   if (slug.length !== 1) notFound();
 
-  const project = projects.find((item) => item.slug === slug[0]);
+  const [id] = slug;
+  if (retiredProjectSlugs.includes(id)) return { type: "retired", slug: id } as const;
+  const project = projects.find((item) => item.slug === id);
   if (!project) notFound();
-  return project;
+  return { type: "detail", project } as const;
 }
 
+const retiredMessage = "このプロジェクトの掲載は終了しました。";
+
 export async function generateMetadata({ params }: Props) {
-  const project = await projectForRoute(params);
-  if (!project) {
+  const route = await resolveProjectRoute(params);
+  if (route.type === "list") {
     return pageMetadata("/projects/", "岡大AIStudioで仲間を募集するプロジェクトや活動を探す。1人から立ち上げ、企画・開発・広報・運営などに参加できます。", "プロジェクト");
   }
+  if (route.type === "retired") {
+    return { ...pageMetadata(projectHref(route.slug), retiredMessage, "掲載終了"), robots: { index: false, follow: true } };
+  }
+  const { project } = route;
   return pageMetadata(projectHref(project.slug), project.description, project.name);
 }
 
 export default async function ProjectsPage({ params }: Props) {
-  const project = await projectForRoute(params);
-  return project ? <ProjectDetail project={project} /> : <ProjectList />;
+  const route = await resolveProjectRoute(params);
+  if (route.type === "list") return <ProjectList />;
+  if (route.type === "detail") return <ProjectDetail project={route.project} />;
+
+  return (
+    <>
+      <PageHeading title="掲載終了" description={retiredMessage} />
+      <section className="content-section">
+        <div className="container prose">
+          <p>このプロジェクトのメンバー募集も終了しました。</p>
+          <Link href="/projects/" className="text-arrow">← プロジェクト一覧へ</Link>
+        </div>
+      </section>
+    </>
+  );
 }
 
 function ProjectDetail({ project }: { project: Project }) {

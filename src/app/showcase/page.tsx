@@ -1,3 +1,4 @@
+import Link from "next/link";
 import PageHeading from "@/components/page-heading";
 import ShowcaseCard from "@/components/showcase-card";
 import { showcase } from "@/data/showcase";
@@ -23,14 +24,14 @@ export default function Showcase() {
           <p className="page-footnote"><a href={`${site.github}/projects/tree/main/showcase`} target="_blank" rel="noopener noreferrer">成果物紹介リポジトリ</a>でも作品を紹介しています。</p>
         </div>
       </section>
-      <section className="content-section" aria-label="学習成果物">
+      <section className="content-section" id="learning-outcomes" aria-label="学習成果物">
         <div className="container">
           <div className="section-top">
             <h2>学習成果物</h2>
             <p>小さなプログラムや学習実験も、学びの記録として共有します。</p>
           </div>
-          <p className="project-intro">C言語の学習プログラム21本をGitHubで公開しています。各章・節のコードを、学びの記録として紹介します。</p>
-          <p className="page-footnote"><a href={`${site.github}/projects/tree/main/learning/curriculum`} target="_blank" rel="noopener noreferrer">C/C++の学習カリキュラムを見る（GitHub）</a></p>
+          <p className="project-intro">C言語の学習プログラムをGitHubで公開しています。各章・節のコードを、学びの記録として紹介します。</p>
+          <p className="page-footnote"><Link href="/learning/">C/C++の学習カリキュラムを見る</Link></p>
           <p className="page-footnote"><a href={`${site.github}/projects/tree/main/learning`} target="_blank" rel="noopener noreferrer">学習成果物一覧・共有方法を見る（GitHub）</a></p>
         </div>
       </section>

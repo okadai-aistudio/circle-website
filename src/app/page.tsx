@@ -1,5 +1,6 @@
 import Link from "next/link";
 import EventCard from "@/components/event-card";
+import ParticipationFaq from "@/components/participation-faq";
 import ProjectCard from "@/components/project-card";
 import ShowcaseCard from "@/components/showcase-card";
 import SiteIcon, { type SiteIconName } from "@/components/site-icon";
@@ -99,7 +100,7 @@ export default function Home() {
             <StudioMedia image={studioImages.learning} width={1920} height={1080} icon="code" />
           </div>
           <Link href="/about/" className="text-arrow section-link">私たちの考え方 <SiteIcon name="arrow" size={18} /></Link>
-          <p className="page-footnote">学習中の小さなプログラムも共有していきます。<Link href="/showcase/">学習成果物を見る</Link></p>
+          <p className="page-footnote">学習の進め方は<Link href="/learning/">学習ページ</Link>へ。メンバーの<Link href="/showcase/#learning-outcomes">学習成果物</Link>も公開しています。</p>
         </div>
       </section>
 
@@ -145,6 +146,16 @@ export default function Home() {
             </div>
           )}
           <Link href="/showcase/" className="text-arrow section-link">制作物を見る <SiteIcon name="arrow" size={18} /></Link>
+        </div>
+      </section>
+
+      <section className="content-section" aria-labelledby="home-faq-title">
+        <div className="container split-layout">
+          <div>
+            <h2 id="home-faq-title">よくある質問</h2>
+            <Link href="/join/#faq" className="text-arrow">参加案内のQ&Aをすべて見る →</Link>
+          </div>
+          <ParticipationFaq preview />
         </div>
       </section>
 

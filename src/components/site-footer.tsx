@@ -27,6 +27,7 @@ export default function SiteFooter() {
           <Link href={scheduleHref}>月間活動予定</Link>
           <Link href="/events/">イベント</Link>
           <Link href="/projects/">プロジェクト</Link>
+          <Link href="/learning/">学習</Link>
           <Link href="/showcase/">制作物</Link>
           <Link href="/join/">参加案内</Link>
         </nav>

@@ -148,6 +148,33 @@ svg { flex: none; vertical-align: middle; }
 .prose p + p, .prose p + .text-arrow { margin-top: 13px; }
 .prose h2:not(:first-child) { margin-top: 26px; }
 .prose .action-group { margin-top: 12px; }
+
+#how-to-join { padding-bottom: 28px; }
+#first-visit { padding-top: 0; }
+.faq-list { display: grid; gap: 8px; }
+.faq-item { border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.faq-item summary { min-height: 44px; padding: 10px 14px; cursor: pointer; font-weight: 700; }
+.faq-item summary::marker { color: var(--blue); }
+.faq-answer { padding: 0 14px 12px; color: var(--muted); }
+
+.learning-index { display: flex; flex-wrap: wrap; gap: 4px 18px; padding-top: 16px; }
+.learning-index a { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); font-weight: 700; }
+.learning-index a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.learning-terms { margin-block: 16px 6px; }
+.learning-steps { margin-block: 14px; }
+.learning-roadmap { max-width: 960px; }
+.chapter-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.chapter-list li {
+  display: grid;
+  grid-template-columns: 4em minmax(0, 1fr);
+  gap: 8px 16px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.chapter-list h3 { color: var(--blue); font-size: 1rem; }
+.chapter-topics { font-weight: 600; }
+.chapter-goal { color: var(--muted); }
 .about-story img { display: block; width: min(100%, 250px); height: auto; border-radius: var(--radius); }
 .three-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 22px; }
 .values-grid { padding: 0; list-style: none; }

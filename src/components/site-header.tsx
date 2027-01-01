@@ -4,10 +4,10 @@ import { site } from "@/data/site";
 
 const navigation = [
   { href: "/about/", label: "私たちについて" },
-  { href: "/activities/", label: "活動内容・予定" },
+  { href: "/activities/", label: "活動・予定" },
   { href: "/events/", label: "イベント" },
   { href: "/projects/", label: "プロジェクト" },
-  { href: "/showcase/", label: "制作物" },
+  { href: "/learning/", label: "学習" },
   { href: "/join/", label: "参加案内" },
 ];
 

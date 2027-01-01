@@ -1,3 +1,5 @@
+import { readTable } from "./markdown-table.mjs";
+
 const activityStatuses = ["企画中", "活動中", "休止中", "完了"];
 const recruitmentStatuses = ["募集中", "募集なし", "募集停止"];
 
@@ -18,38 +20,28 @@ function readFields(markdown, path) {
   };
 }
 
-function readTable(markdown, header, path) {
-  const lines = markdown.split(/\r?\n/).map((line) => line.trim());
-  const heading = lines.indexOf(header);
-  if (heading === -1 || !/^\|(?:\s*-{3,}\s*\|)+$/.test(lines[heading + 1] ?? "")) {
-    throw new Error(path + ": テンプレートに沿った表を指定してください。");
-  }
-
-  const rows = [];
-  for (const line of lines.slice(heading + 2)) {
-    if (!line.startsWith("|")) break;
-    const cells = line.split("|").slice(1, -1).map((cell) => cell.trim());
-    const expectedColumns = header.split("|").length - 2;
-    if (!line.endsWith("|") || cells.length !== expectedColumns || cells.some((cell) => !cell)) {
-      throw new Error(path + ": 表に空欄があるか、列の数が違います。 " + line);
-    }
-    rows.push(cells);
-  }
-  return rows;
-}
-
 function readIndex(markdown) {
   const path = "projects/README.md";
   const header = "| プロジェクト | 活動状態 | 募集状態 | 募集分野 | 最終更新日 |";
+  const retiredHeader = "| 掲載終了したプロジェクト |";
   const seen = new Set();
-  return readTable(markdown, header, path).map(([link, activityStatus, recruitmentStatus, fields, updated]) => {
+
+  function readLink(link) {
     const entry = link.match(/^\[([^\]]+)\]\(([a-z0-9]+(?:-[a-z0-9]+)*)\/README\.md\)$/);
     if (!entry || entry[2] === "new") throw new Error(path + ": 一覧のリンクまたはIDを確認してください。 " + link);
     const [, name, slug] = entry;
     if (seen.has(slug)) throw new Error(path + ": IDが重複しています。 " + slug);
     seen.add(slug);
-    return { slug, name, activityStatus, recruitmentStatus, fields, updated };
+    return { slug, name };
+  }
+
+  const current = readTable(markdown, header, path).map(([link, activityStatus, recruitmentStatus, fields, updated]) => {
+    return { ...readLink(link), activityStatus, recruitmentStatus, fields, updated };
   });
+  const retired = markdown.split(/\r?\n/).some((line) => line.trim() === retiredHeader)
+    ? readTable(markdown, retiredHeader, path).map(([link]) => readLink(link).slug)
+    : [];
+  return { current, retired };
 }
 
 async function readRecruitment(readMarkdown, path, status) {
@@ -147,7 +139,8 @@ async function readProject(readMarkdown, entry) {
   };
 }
 
-export async function loadRegistryProjects(readMarkdown) {
-  const entries = readIndex(await readMarkdown("projects/README.md"));
-  return Promise.all(entries.map((entry) => readProject(readMarkdown, entry)));
+export async function loadProjectRegistry(readMarkdown) {
+  const { current, retired } = readIndex(await readMarkdown("projects/README.md"));
+  const projects = await Promise.all(current.map((entry) => readProject(readMarkdown, entry)));
+  return { projects, retired };
 }

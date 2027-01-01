@@ -1,12 +1,13 @@
 import Link from "next/link";
 import ActivityVenue from "@/components/activity-venue";
 import PageHeading from "@/components/page-heading";
+import ParticipationFaq from "@/components/participation-faq";
 import { activityLocation, scheduleHref, site } from "@/data/site";
 import { pageMetadata } from "@/lib/page-metadata";
 
 export const metadata = pageMetadata(
   "/join/",
-  "岡山大学の学生は文理や経験を問わず、岡大AIStudioの活動開催中に事前連絡なしで参加できます。日時・場所の確認方法をご案内します。",
+  "岡大AIStudioへの参加方法、初めて参加する方向けの案内、よくある質問を掲載しています。岡山大学の学生は文理や経験を問わず活動を見学できます。",
   "参加案内",
 );
 
@@ -37,7 +38,7 @@ export default function Join() {
         </div>
       </section>
 
-      <section className="content-section">
+      <section className="content-section" id="how-to-join">
         <div className="container split-layout">
           <div><h2>参加までの流れ</h2></div>
           <ol className="join-steps">
@@ -49,6 +50,16 @@ export default function Join() {
         </div>
       </section>
 
+      <section className="content-section" id="first-visit">
+        <div className="container split-layout">
+          <h2>初めて参加する方へ</h2>
+          <div className="prose">
+            <p>見学や相談から気軽に始められます。作りたいものがまだ決まっていない方も歓迎です。</p>
+            <p>当日は気になる分野や、試してみたいことがあればお聞かせください。</p>
+          </div>
+        </div>
+      </section>
+
       <section className="content-section tinted">
         <div className="container split-layout">
           <div><h2>基本の活動場所</h2></div>
@@ -56,7 +67,14 @@ export default function Join() {
         </div>
       </section>
 
-      <section className="content-section">
+      <section className="content-section" id="faq" aria-labelledby="faq-title">
+        <div className="container split-layout">
+          <h2 id="faq-title">よくある質問</h2>
+          <ParticipationFaq />
+        </div>
+      </section>
+
+      <section className="content-section" id="questions">
         <div className="container split-layout">
           <div><h2>学生の方からの質問・相談</h2></div>
           <div className="prose">
