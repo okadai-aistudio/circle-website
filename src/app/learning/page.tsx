@@ -23,7 +23,7 @@ function publicLearningFile(path: string) {
 export default function Learning() {
   return (
     <>
-      <PageHeading title="学習" description="制作からも、基礎からも。興味のあるところから始めよう。" />
+      <PageHeading title="学習" description="AIを活用したWeb開発の進め方と、希望者向けの基礎学習を紹介します。" />
       <nav className="container learning-index" aria-label="学習ページ内の案内">
         {sections.map(({ id, label }) => <a key={id} href={`#${id}`}>{label}</a>)}
       </nav>
@@ -32,8 +32,8 @@ export default function Learning() {
         <div className="container split-layout">
           <h2>学び方</h2>
           <div className="prose">
-            <p>作りたいものがあれば、小さく試作してみましょう。基礎から学びたいときは、関心のあるテーマを選んで自分のペースで進められます。C/C++やプログラミング学習への参加は自由です。</p>
-            <p>まず起きそうなことを自分で考え、コードや制作物を動かして確かめます。結果が予想と違ったら、入力や処理を一つずつ変え、何が影響したかを調べます。</p>
+            <p>まず「誰が何をできるようにしたいか」を一文にします。次に、AIに画面案を出してもらい、一つの操作を試せるところまで作ります。例えば入力フォームなら、何も入力せずに送信したときの動きも確認しましょう。</p>
+            <p>試作品を人に触ってもらい、説明なしで使えたかを聞いてみましょう。迷ったところを一つ直して、もう一度試します。C言語やC++の学習は任意です。</p>
           </div>
         </div>
       </section>

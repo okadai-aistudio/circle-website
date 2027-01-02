@@ -364,3 +364,21 @@ svg { flex: none; vertical-align: middle; }
 @media (max-width: 365px) {
   .field-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.hero-copy h1 span:last-child { color: var(--blue); }
+.lifecycle .container > p { margin-top: 12px; color: var(--muted); }
+.lifecycle article { padding: clamp(20px, 3vw, 32px); background: var(--light-blue); border-radius: var(--radius); }
+.lifecycle article:nth-child(2) { background: var(--light-yellow); }
+.lifecycle article:last-child { background: var(--light-green); }
+.lifecycle h3 { display: flex; gap: 14px; align-items: center; margin-bottom: 16px; }
+.lifecycle h3 span { font: 700 16px "DM Sans", sans-serif; background: white; border-radius: 50%; padding: 10px; }
+@media (min-width: 960px) {
+  .home-hero .container { display: grid; grid-template-columns: 1fr 1fr; gap: 4%; align-items: center; }
+  .hero-copy { margin: 0; text-align: left; }
+  .hero-copy h1 span { display: block; }
+  .hero-copy .action-group { justify-content: flex-start; }
+  .hero-media { border-radius: var(--radius); }
+}
+@media (max-width: 400px) {
+  .hero-copy h1 { font-size: 8vw; }
+}

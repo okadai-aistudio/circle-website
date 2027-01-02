@@ -9,7 +9,7 @@ const socialImage = {
 };
 
 export function pageMetadata(path: string, description: string, title?: string): Metadata {
-  const previewTitle = title ? `${title} | ${site.name}` : `${site.name}｜岡山大学の非公認AI開発サークル`;
+  const previewTitle = title ? `${title} | ${site.name}` : `${site.name}｜岡山大学の非公認サークル・AIを活用したWeb開発`;
 
   return {
     title: title ?? { absolute: previewTitle },

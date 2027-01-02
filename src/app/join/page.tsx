@@ -33,7 +33,7 @@ export default function Join() {
         <div className="container split-layout">
           <h2>初めて参加する方へ</h2>
           <div className="prose">
-            <p>作りたいものがまだ決まっていない方も歓迎です。見学や相談から始められます。</p>
+            <p>「こんなWebアプリがあったら便利」「デザインや広報に興味がある」など、気になることを聞かせてください。アイデアがなくても、見学だけでも歓迎です。</p>
             <p>初参加アンケートでは、興味や経験を伺い、当日の案内の参考にします。所要時間は約3分で、回答は任意です。参加の選考には使いません。回答しなくても見学・相談できます。</p>
             <div className="action-group">
               <a href={firstVisitSurveyUrl} className="primary-link" target="_blank" rel="noopener noreferrer">
