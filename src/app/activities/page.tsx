@@ -11,7 +11,7 @@ export const dynamic = "force-static";
 
 export const metadata = pageMetadata(
   "/activities/",
-  "岡大AIStudioの月間活動予定と活動内容。自由開発を中心に、任意の勉強会・情報交換会・成果発表を行います。",
+  "岡大AIStudioの月間活動予定と活動内容。Webサービスの開発・公開・運営を中心に、任意の勉強会・情報交換会・成果発表を行います。",
   "活動・予定",
 );
 
@@ -70,9 +70,10 @@ export default async function Activities() {
 
       <section className="content-section tinted" id="development">
         <div className="container split-layout">
-          <div><h2>自由開発</h2></div>
+          <div><h2>Webサービスの開発・公開・運営</h2></div>
           <div className="prose">
-            <p>各自のテーマで個人開発を進めたり、仲間と共同開発に取り組んだりします。初めての方も、その場で試作したりアイデアを相談したりできます。</p>
+            <p>個人でもチームでも、身近な困りごとからWebアプリを考えます。AIは画面の試作やコードの検討、テストに活用できます。アプリ自体にAI機能を入れる必要はありません。</p>
+            <p>公開後は、使ってほしい人にサービスを紹介し、感想を聞いて改善します。企画の相談や試作品の使い勝手を確かめるところからでも参加できます。</p>
             <Link href="/projects/" className="text-arrow">プロジェクトを探す →</Link>
           </div>
         </div>
@@ -81,7 +82,7 @@ export default async function Activities() {
       <section className="content-section" aria-labelledby="activity-types">
         <div className="container activity-list">
           <h2 id="activity-types">勉強会・交流・発表</h2>
-          <p className="project-intro">勉強会・情報交換会への参加は任意で、その時間も自由開発を続けられます。開催日は月間カレンダーをご確認ください。</p>
+          <p className="project-intro">勉強会・情報交換会への参加は任意で、その時間も各自の開発を続けられます。開催日は月間カレンダーをご確認ください。</p>
           {activities.map((activity) => (
             <article className="activity-row" key={activity.id} id={activity.id}>
               <h3>{activity.title}</h3>

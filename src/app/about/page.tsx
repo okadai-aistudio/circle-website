@@ -10,7 +10,7 @@ export const metadata = pageMetadata(
 );
 
 const values = [
-  { name: "自由", description: "制作の目的や分野を、自分で選ぶ。" },
+  { name: "自由", description: "取り組む課題や関わり方を、自分で選ぶ。" },
   { name: "開放性", description: "経験や文理を問わず、興味を持った人を歓迎する。" },
   { name: "分野横断", description: "分野の異なる仲間が、それぞれの知識や興味を持ち寄る。" },
   { name: "実践", description: "制作や試行錯誤を通じて学ぶ。" },
@@ -27,7 +27,7 @@ export default function About() {
       <section className="content-section about-story">
         <div className="container prose">
           <h2>設立の背景</h2>
-          <p>岡大AIStudioは、岡山大学の学生有志が設立した非公認のAI開発サークルです。普段から仲間と出会い、意見を交わし、一緒に作れる場所を目指して立ち上げました。</p>
+          <p>岡大AIStudioは、岡山大学の学生有志が設立した非公認サークルです。自分たちの作ったWebサービスを実際に人に使ってもらい、運営まで経験できる場をつくりたい。そんな思いで立ち上げました。</p>
         </div>
       </section>
 
@@ -46,7 +46,7 @@ export default function About() {
             <h2>実践を通じた学び</h2>
           </div>
           <div className="prose">
-            <p>関心のあるものを作ったり、基礎から学んだりしながら、自分の疑問を自分で確かめることを大切にしています。勉強会や情報交換は、制作中の課題を仲間と考える機会です。</p>
+            <p>AIを活用してWebアプリを企画・開発し、公開します。どうすれば必要な人に届くのか、どこで使いにくさを感じるのか。利用者の声を聞き、改善を重ねるところまでを大切にしています。</p>
             <Link href="/learning/" className="text-arrow">学び方を見る →</Link>
           </div>
         </div>
